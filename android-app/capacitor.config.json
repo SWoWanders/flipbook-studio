@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.swowanders.flipbookstudio",
+  "appName": "Flipbook Studio",
+  "webDir": "www",
+  "backgroundColor": "#F4EFE6",
+  "android": {
+    "allowMixedContent": false
+  }
+}
