@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Flipbook Studio</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap');
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --paper: #f4efe6;
@@ -909,6 +909,30 @@ select.ib-sel {
 .ib-key-card.set-a .ib-key-input { border-color: var(--blue-pencil); color: var(--blue-pencil); }
 .ib-key-card.set-b .ib-key-input { border-color: #e67e22; color: #e67e22; }
 
+/* ── WET MEDIA PANEL ── */
+#wet-panel { display:none; position:fixed; left:52px; top:8px; width:262px; max-height:calc(100vh - 16px);
+  overflow-y:auto; background:var(--panel); border:1px solid var(--kraft); border-radius:10px; padding:10px;
+  z-index:415; box-shadow:4px 4px 20px rgba(0,0,0,0.6); touch-action:pan-y; }
+#wet-panel.open { display:block; }
+#wet-panel::-webkit-scrollbar { width:3px; } #wet-panel::-webkit-scrollbar-thumb { background:var(--border); }
+.wp-head { display:flex; align-items:center; justify-content:space-between; font-family:'Kalam',cursive; font-size:13px; color:var(--kraft); margin-bottom:8px; }
+.wp-x { background:none; border:none; color:var(--kraft); font-size:16px; cursor:pointer; padding:2px 6px; }
+.wp-chips { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:6px; }
+.wp-chip { background:var(--bg); border:1px solid var(--border); color:var(--paper); border-radius:6px; padding:7px 4px; font-size:11px; cursor:pointer; font-family:inherit; }
+.wp-chip.active { border-color:var(--accent); background:rgba(192,57,43,0.2); }
+.wp-hint { font-size:10px; line-height:1.35; color:#9a8a76; margin:2px 0 8px; min-height:42px; }
+.wp-row { display:grid; grid-template-columns:70px 1fr 28px; align-items:center; gap:6px; font-size:10px; color:var(--paper); margin:4px 0; }
+.wp-row input[type=range] { width:100%; touch-action:none; accent-color:var(--accent); }
+.wp-row span.v { text-align:right; font-family:'JetBrains Mono'; font-size:9px; color:#9a8a76; }
+.wp-btn { width:100%; background:var(--bg); border:1px solid var(--kraft); color:var(--paper); border-radius:6px; padding:8px; font-size:11px; cursor:pointer; margin-top:6px; font-family:inherit; }
+.wp-btn:active { background:rgba(139,111,71,0.3); }
+.wp-btn.primary { border-color:var(--accent); background:rgba(192,57,43,0.18); }
+.wp-sub { font-family:'Kalam',cursive; font-size:12px; color:var(--kraft); margin:10px 0 6px; padding-top:8px; border-top:1px solid var(--border); }
+.wp-sel { width:100%; background:var(--bg); color:var(--paper); border:1px solid var(--border); border-radius:5px; padding:6px; font-size:11px; margin:3px 0; }
+.wp-pal { display:flex; gap:3px; margin:3px 0 4px; } .wp-pal i { flex:1; height:10px; border-radius:2px; }
+.wp-credit { font-size:8.5px; color:#6f6252; margin-top:8px; line-height:1.3; }
+@media (max-width:700px) { #wet-panel { left:48px; width:min(262px, calc(100vw - 60px)); } }
+#wet-media-btn.active { border-color:var(--accent) !important; background:rgba(192,57,43,0.2) !important; }
 /* ── PAINT BRUSH colour popover — reuses fill popover base ── */
 #paint-color-popover {
   display: none;
@@ -1280,9 +1304,36 @@ select.ib-sel {
   border: 1px solid var(--kraft);
   border-radius: 12px;
   width: min(560px, 98vw);
-  max-height: 95dvh;
+  max-height: 96dvh;
   display: flex; flex-direction: column;
   overflow: hidden;
+}
+/* Portrait mobile: compact everything */
+@media (max-width: 700px) and (orientation: portrait) {
+  #mouth-studio-inner { max-height: 92dvh; width: 98vw; border-radius: 8px; }
+  #ms-header { padding: 7px 10px; }
+  #ms-title { font-size: 14px; }
+  #ms-shape-picker { padding: 5px 8px; gap: 3px; flex-wrap: wrap; max-height: 120px; overflow-y: auto; }
+  .ms-shape-chip { min-width: 42px; padding: 4px 5px; }
+  .ms-chip-icon { width: 30px; height: 20px; }
+  #ms-shape-desc { font-size: 11px; padding: 3px 8px; }
+  #ms-toolbar { padding: 5px 8px; gap: 4px; }
+  .ms-tool-btn { padding: 5px 7px; font-size: 12px; }
+  #ms-save-btn { padding: 5px 10px; font-size: 12px; }
+  #ms-clear-btn { padding: 5px 8px; font-size: 12px; }
+  #ms-draw-canvas { max-width: 100%; }
+}
+/* Landscape mobile: side-by-side where possible */
+@media (max-height: 500px) and (orientation: landscape) {
+  #mouth-studio-inner { max-height: 98dvh; flex-direction: row; flex-wrap: wrap; width: 98vw; }
+  #ms-header { width: 100%; flex-shrink: 0; padding: 5px 10px; }
+  #ms-shape-picker { flex-direction: column; overflow-y: auto; overflow-x: hidden;
+    width: 56px; flex-shrink: 0; padding: 4px; border-right: 1px solid var(--border);
+    border-bottom: none; max-height: none; flex: 1; }
+  .ms-shape-chip { min-width: 44px; flex-direction: column; }
+  #ms-canvas-area { flex: 1; min-height: 0; }
+  #ms-toolbar { width: 100%; flex-shrink: 0; }
+  #ms-shape-desc { padding: 3px 8px; font-size: 11px; }
 }
 #ms-header {
   display: flex; align-items: center; gap: 8px;
@@ -1298,9 +1349,12 @@ select.ib-sel {
   display: flex; gap: 4px; padding: 8px 10px;
   background: var(--bg); border-bottom: 1px solid var(--border);
   overflow-x: auto; flex-shrink: 0;
+  /* Scrollbar visible so user knows there's more */
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
 }
-#ms-shape-picker::-webkit-scrollbar { height: 3px; }
-#ms-shape-picker::-webkit-scrollbar-thumb { background: var(--border); }
+#ms-shape-picker::-webkit-scrollbar { height: 4px; }
+#ms-shape-picker::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+#ms-shape-picker::-webkit-scrollbar-track { background: transparent; }
 .ms-shape-chip {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   padding: 5px 8px; border-radius: 6px; cursor: pointer;
@@ -1462,9 +1516,161 @@ select.ib-sel {
   100% { background-position: -200% 0; }
 }
 
+
+/* ═══════════ STAGE 1 — "LIGHT TABLE" SKIN ═══════════ */
+:root {
+  --desk:#1E2530; --panel:#28313F; --panel2:#344052; --border:#3F4B5E; --bg:#1E2530;
+  --paper:#FBF7EE; --text:#F2EEE6; --muted:#A9B2C0;
+  --lamp:#FFB547; --coral:#FF7468; --mint:#52D6B2; --sky:#6EA8FF;
+  --kraft:#FFB547; --kraft-dark:#5A4A2A; --accent:#FFB547; --graphite-light:#A9B2C0;
+}
+body { font-family:'Nunito','JetBrains Mono',system-ui,sans-serif; background:var(--desk); color:var(--text); }
+#header { height:56px; background:var(--panel); border-bottom:1px solid var(--border); gap:10px; padding:0 12px; }
+#logo { font-family:'Nunito',sans-serif; font-weight:800; font-size:20px; color:var(--text); letter-spacing:-.3px; }
+#logo span { color:var(--lamp); }
+#dept-switcher { margin:0 auto; background:var(--desk); border-radius:999px; padding:4px; gap:4px; border:1px solid var(--border); }
+.dept-btn { font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; min-height:40px; padding:0 18px; border-radius:999px; color:var(--muted); }
+.dept-btn.active { background:var(--lamp); color:#2A2210; box-shadow:0 0 14px #FFB54755; }
+.hbtn { font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; min-height:40px; padding:0 12px; border-radius:12px; color:var(--text); background:var(--panel2); border:1px solid var(--border); display:flex; align-items:center; gap:5px; }
+.hbtn small { font-size:12px; font-weight:700; color:var(--muted); }
+.hbtn:hover,.hbtn:active { background:#3E4C62; border-color:var(--lamp); color:var(--text); }
+.hbtn.on,.hbtn-go { background:var(--lamp); color:#2A2210; border-color:var(--lamp); }
+.hbtn-go:hover { background:#FFC56B; color:#2A2210; }
+#toolbar { width:72px; background:var(--panel); border-right:1px solid var(--border); padding:8px 0; gap:4px; }
+.tool-btn, #pressure-toggle-btn, #btn-stopmot { width:60px; min-height:56px; height:auto; border-radius:14px; flex-direction:column; gap:1px; font-size:22px; padding:4px 0; color:var(--text); }
+.tool-btn::after { content:attr(data-label); font-family:'Nunito',sans-serif; font-weight:800; font-size:11px; color:var(--muted); line-height:1.1; }
+.tool-btn:hover,.tool-btn:active { background:var(--panel2); border-color:var(--border); }
+.tool-btn.active { background:#3A3426; border-color:var(--lamp); box-shadow:0 0 12px #FFB54733; }
+.tool-btn.active::after { color:var(--lamp); }
+#btn-stopmot { background:none; border:1px solid transparent; }
+.tool-sep { width:40px; background:var(--border); margin:4px 0; }
+.stepper-wrap { width:60px; background:var(--desk); border-radius:12px; padding:4px 0 5px; }
+.stepper-abbr { font-size:10px; font-weight:800; color:var(--muted); letter-spacing:.6px; }
+.stepper-val { font-size:14px; font-weight:700; color:var(--text); }
+.stepper-btn { width:26px; height:26px; border-radius:8px; background:var(--panel2); color:var(--text); font-size:16px; border:1px solid var(--border); }
+#canvas-wrap { background:radial-gradient(ellipse at 50% 40%, #2E3948 0%, #1E2530 75%); }
+#canvas-container { box-shadow:0 0 0 1px #0004, 0 0 80px #FFB54722, 0 14px 40px rgba(0,0,0,.45); border-radius:3px; }
+#canvas-bg { background:var(--paper); }
+#bottom-panel { background:var(--panel); border-top:1px solid var(--border); height:236px; }
+#zoom-hud { top:auto !important; bottom:10px !important; right:10px !important; left:auto !important; transform:none !important; background:var(--panel); border-radius:12px; padding:2px 4px; }
+.hbtn.on small { color:#2A2210; }
+#header-right { margin-left:0; }
+#timeline-header { height:60px; background:var(--panel); gap:8px; padding:0 10px; border-bottom:1px solid var(--border); }
+.play-btn { width:48px; height:48px; border-radius:14px; background:var(--panel2); border:1px solid var(--border); color:var(--text); font-size:15px; }
+#btn-play { width:64px; border-radius:24px; background:var(--lamp); color:#2A2210; border-color:var(--lamp); font-size:20px; box-shadow:0 0 18px #FFB54744; }
+#btn-play.playing { background:var(--coral); border-color:var(--coral); color:#2A1210; }
+#frame-counter { font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:500; color:var(--lamp); min-width:74px; }
+.tl-btn,#btn-expo-toggle,#btn-mouth-studio,#btn-mouth-zone-place,#btn-inbetween { font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; min-height:44px; padding:0 14px; border-radius:12px; background:var(--panel2); color:var(--text); border:1px solid var(--border); cursor:pointer; flex-shrink:0; white-space:nowrap; }
+.tl-btn:hover,.tl-btn:active,#btn-expo-toggle:hover,#btn-inbetween:hover { border-color:var(--lamp); color:var(--text); }
+#btn-onion-quick.on { background:#2C3A36; border-color:var(--mint); color:var(--mint); }
+#right-panel { background:var(--panel); border-left:1px solid var(--border); }
+#pencil-color-popover,#fill-color-popover { left:80px !important; background:var(--panel); border-color:var(--lamp); border-radius:14px; }
+#wet-panel { left:80px !important; background:var(--panel); border-color:var(--border); }
+.pc-label { font-family:'Nunito',sans-serif; font-weight:700; }
+/* Focus mode: only the canvas + slim tool column + transport */
+body.focus #header { height:48px; }
+body.focus #dept-switcher { display:flex; }
+body.focus #right-panel,
+body.focus #btn-import-sheet,
+body.focus #btn-hdr-export,
+body.focus .header-desktop-only,
+body.focus #scrub-strip,
+body.focus #dope-sheet,
+body.focus #waveform-row { display:none !important; }
+body.focus #bottom-panel { height:auto !important; }
+@media (max-width:700px) {
+  #header { height:52px; padding:0 8px; gap:6px; }
+  #dept-switcher { margin:0 auto; }
+  .dept-btn { padding:0 7px; font-size:12px; min-height:38px; }
+  #dept-switcher { gap:2px; padding:3px; margin:0; }
+  #header-right { gap:3px; margin-left:auto; } .hbtn { min-width:38px; padding:0 6px; }
+  #logo,.header-sep,#btn-import-sheet,#btn-hdr-export,.hbtn small { display:none; }
+  .hbtn { padding:0 11px; min-width:44px; justify-content:center; }
+  #toolbar { width:64px; }
+  .tool-btn,#pressure-toggle-btn,#btn-stopmot,.stepper-wrap { width:54px; }
+  #pencil-color-popover,#fill-color-popover,#wet-panel { left:70px !important; }
+  #bottom-panel { height:210px; }
+  #timeline-header { height:60px; }
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px) {
+  #header { height:44px; }
+  .dept-btn { min-height:34px; font-size:12px; }
+  .hbtn { min-height:34px; }
+  #toolbar { width:64px; }
+  .tool-btn { min-height:48px; width:54px; font-size:18px; }
+  .tool-btn::after { font-size:10px; }
+  #timeline-header { height:50px; }
+  .play-btn { width:40px; height:40px; } #btn-play { width:56px; }
+  #bottom-panel { height:130px; }
+  #pencil-color-popover,#fill-color-popover,#wet-panel { left:70px !important; }
+}
+
+/* ═══════════ STAGE 2 — SHEET DRAWER + PHONE LAYOUTS ═══════════ */
+#btn-back-draw { white-space:nowrap; display:none; position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:30; min-height:48px; padding:0 22px; border-radius:999px; border:none; background:var(--lamp); color:#2A2210; font:800 15px 'Nunito',sans-serif; box-shadow:0 0 20px #FFB54766,0 4px 14px #0008; cursor:pointer; }
+body.sheet-open #btn-back-draw { display:block; }
+body.sheet-open #zoom-hud { display:none; }
+.sheet-btn.on { background:var(--lamp); color:#2A2210; border-color:var(--lamp); }
+body.sheet-open #bottom-panel { height:58vh !important; }
+body.sheet-open #dope-sheet, body.sheet-open #waveform-row { display:flex !important; }
+body.sheet-open .ds-layer-label { height:34px; font-size:12px; font-weight:700; color:var(--text); }
+body.sheet-open .dope-row { height:34px; }
+body.sheet-open #frame-ruler { height:26px; }
+body.sheet-open #layer-labels { width:96px; }
+@media (max-width:700px) {
+  #scrub-strip { display:flex; }
+  #dope-sheet, #waveform-row { display:none; }
+  #bottom-panel { height:auto !important; }
+  #timeline-header { height:68px; overflow-x:auto; }
+  #frame-counter { display:none; }
+  .play-btn { width:44px; } #btn-play { width:58px; }
+  #btn-onion-quick,#btn-sheet { padding:0 11px; font-size:12px; }
+  .tl-btn,#btn-expo-toggle,#btn-mouth-studio,#btn-mouth-zone-place,#btn-inbetween { min-height:48px; }
+  .sheet-btn { background:var(--panel2); border-color:var(--lamp); color:var(--lamp); }
+  body.sheet-open #bottom-panel { height:60vh !important; }
+  body.sheet-open #scrub-strip { display:none; }
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px) {
+  #dope-sheet, #waveform-row { display:none; }
+  #bottom-panel { height:auto !important; }
+  #timeline-header { height:54px; }
+  body.sheet-open #bottom-panel { height:62vh !important; }
+  body.sheet-open #scrub-strip { display:none; }
+  #scrub-strip { display:flex; }
+}
+
+/* ═══════════ STAGE 3 — LINE ICONS + LANDSCAPE ═══════════ */
+.tool-btn,#btn-stopmot{font-size:0 !important;}
+.tool-btn::before,#btn-stopmot::before{content:'';width:26px;height:26px;background:var(--text);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;display:block;}
+#btn-stopmot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;}
+#btn-stopmot::after{content:attr(data-label);font:800 11px 'Nunito',sans-serif;color:var(--muted);}
+.tool-btn.active::before{background:var(--lamp);}
+#btn-clear::before{background:var(--coral);}
+#wet-media-btn::before{background:var(--sky);}
+.tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%2020l1-4L16.5%204.5a2.1%202.1%200%20013%203L8%2019z%22/%3E%3Cpath%20d%3D%22M14%207l3%203%22/%3E%3C/svg%3E");}
+body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M12%2020l-6-6%202-7%209-4%204%204-4%209z%22%20transform%3D%22translate%28-1%201%29%22/%3E%3Cpath%20d%3D%22M8%208l6%206%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.2%22/%3E%3C/svg%3E");}
+.tool-btn[data-tool="fill"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M5%2012l7-8%208%208-7%207z%22/%3E%3Cpath%20d%3D%22M5%2012h15%22/%3E%3Cpath%20d%3D%22M20%2016c1%201.5%201.5%202.3%201.5%203a1.5%201.5%200%2001-3%200c0-.7.5-1.5%201.5-3z%22/%3E%3C/svg%3E");}
+.tool-btn[data-tool="eraser"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M7%2020h13%22/%3E%3Cpath%20d%3D%22M5%2015l9-9a2%202%200%20013%200l3%203a2%202%200%20010%203l-8%208H9z%22/%3E%3Cpath%20d%3D%22M9%2011l6%206%22/%3E%3C/svg%3E");}
+#btn-undo{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M9%2014L4%209l5-5%22/%3E%3Cpath%20d%3D%22M4%209h10a6%206%200%20010%2012h-3%22/%3E%3C/svg%3E");}
+#btn-redo{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M15%2014l5-5-5-5%22/%3E%3Cpath%20d%3D%22M20%209H10a6%206%200%20000%2012h3%22/%3E%3C/svg%3E");}
+#btn-clear{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M4%207h16%22/%3E%3Cpath%20d%3D%22M9%207V4h6v3%22/%3E%3Cpath%20d%3D%22M6%207l1%2013h10l1-13%22/%3E%3Cpath%20d%3D%22M10%2011v6M14%2011v6%22/%3E%3C/svg%3E");}
+#loupe-toggle-btn{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M15%2015l5%205%22/%3E%3Cpath%20d%3D%22M8%2010.5h5M10.5%208v5%22/%3E%3C/svg%3E");}
+#wet-media-btn{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M12%203c4%205%206%208%206%2011a6%206%200%2001-12%200c0-3%202-6%206-11z%22/%3E%3Cpath%20d%3D%22M9%2015a3%203%200%20003%203%22/%3E%3C/svg%3E");}
+#btn-stopmot{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M3%208h4l2-3h6l2%203h4v11H3z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%223.5%22/%3E%3C/svg%3E");}
+
+/* landscape phone: tidy rail + bigger stage */
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px) {
+  .tool-btn::before { width:22px; height:22px; }
+  .tool-btn,#btn-stopmot { min-height:46px; }
+  #dept-switcher { margin:0 auto; }
+  #header-right .hbtn { min-width:38px; padding:0 8px; }
+  #header-right .hbtn small, #btn-import-sheet { display:none; }
+  #right-panel { display:none; }
+  #right-panel.open { display:flex; position:fixed; right:0; top:44px; bottom:0; width:270px; z-index:300; box-shadow:-8px 0 24px #0008; }
+  #btn-panel-toggle { display:flex !important; }
+}
 </style>
 </head>
-<body>
+<body data-dept="rough">
 
 <div id="load-bar"></div>
 <div id="toast"></div>
@@ -1513,7 +1719,11 @@ select.ib-sel {
     <button class="dept-btn" data-dept="paint">🪣 Paint</button>
   </div>
   <div id="header-right">
+    <button class="hbtn" id="btn-hdr-undo" title="Undo">↩ <small>Undo</small></button>
+    <button class="hbtn" id="btn-hdr-redo" title="Redo">↪ <small>Redo</small></button>
+    <button class="hbtn" id="btn-focus" title="Focus mode — expand the canvas (Tab)">⛶ <small>Focus</small></button>
     <button class="hbtn" id="btn-import-sheet" title="Import">📂 Import</button>
+    <button class="hbtn hbtn-go" id="btn-hdr-export" title="Export">⬇ Export</button>
     <button class="hbtn" id="btn-panel-toggle" title="Settings">⚙️</button>
     <!-- AR + FPS hidden on mobile via CSS, shown in settings sheet -->
     <select class="hbtn header-desktop-only" id="ar-select" title="Aspect Ratio">
@@ -1540,9 +1750,9 @@ select.ib-sel {
 
     <!-- Pencil colour dot — tap to open popover -->
     <!-- TOOLS -->
-    <button class="tool-btn active" data-tool="pencil" title="Pencil (P)">✏️</button>
-    <button class="tool-btn" data-tool="fill" title="Fill bucket (F)">🪣</button>
-    <button class="tool-btn" data-tool="eraser" title="Eraser (E)">⬜</button>
+    <button class="tool-btn active" data-label="Draw" data-tool="pencil" title="Pencil (P)">✏️</button>
+    <button class="tool-btn" data-label="Fill" data-tool="fill" title="Fill bucket (F)">🪣</button>
+    <button class="tool-btn" data-label="Erase" data-tool="eraser" title="Eraser (E)">⬜</button>
     <!-- Pressure-sensitive ink toggle -->
     <button id="pressure-toggle-btn" title="Variable-width ink (perfect-freehand) — ON in Ink dept by default">
       <svg width="28" height="14" viewBox="0 0 28 14">
@@ -1583,14 +1793,15 @@ select.ib-sel {
     </div>
     <div class="tool-sep"></div>
 
-    <button class="tool-btn" id="btn-undo" title="Undo">↩️</button>
-    <button class="tool-btn" id="btn-redo" title="Redo">↪️</button>
+    <button class="tool-btn" id="btn-undo" data-label="Undo" title="Undo">↩️</button>
+    <button class="tool-btn" id="btn-redo" data-label="Redo" title="Redo">↪️</button>
     <div class="tool-sep"></div>
-    <button class="tool-btn" id="btn-clear" title="Clear frame">🗑️</button>
+    <button class="tool-btn" id="btn-clear" data-label="Clear" title="Clear frame">🗑️</button>
     <div class="tool-sep"></div>
-    <button class="tool-btn" id="loupe-toggle-btn" title="Pixel loupe — detail view">🔍</button>
+    <button class="tool-btn" id="loupe-toggle-btn" data-label="Loupe" title="Pixel loupe — detail view">🔍</button>
+    <button class="tool-btn" id="wet-media-btn" data-label="Wet" title="Wet media — watercolor, wet ink, washes">💧</button>
     <div class="tool-sep"></div>
-    <button id="btn-stopmot" title="Stop-motion camera">📷</button>
+    <button id="btn-stopmot" data-label="Camera" title="Stop-motion camera">📷</button>
   </div>
 
   <!-- PENCIL COLOUR POPOVER -->
@@ -1608,6 +1819,34 @@ select.ib-sel {
       <div class="pc-dot" style="background:#5a5550"></div>
       <span class="pc-label">Black — tight rough</span>
     </div>
+  </div>
+
+  <!-- WET MEDIA PANEL -->
+  <div id="wet-panel">
+    <div class="wp-head"><span>💧 Wet Media</span><button class="wp-x" id="wet-close">✕</button></div>
+    <div class="wp-chips" id="wet-medium-chips">
+      <button class="wp-chip" data-medium="dry">🖌️ Dry brush</button>
+      <button class="wp-chip" data-medium="watercolor">💧 Watercolor</button>
+      <button class="wp-chip" data-medium="wetink">🖋️ Wet ink</button>
+      <button class="wp-chip" data-medium="water">🌊 Water</button>
+      <button class="wp-chip" data-medium="lift">🧽 Lift</button>
+    </div>
+    <div class="wp-hint" id="wet-hint"></div>
+    <div class="wp-row"><label>Flow</label><input type="range" id="wp-flow" min="0" max="100"><span class="v" id="wp-flow-v"></span></div>
+    <div class="wp-row"><label>Bleed</label><input type="range" id="wp-bleed" min="0" max="100"><span class="v" id="wp-bleed-v"></span></div>
+    <div class="wp-row"><label>Dry time</label><input type="range" id="wp-dry" min="1" max="15"><span class="v" id="wp-dry-v"></span></div>
+    <div class="wp-row"><label>Granulation</label><input type="range" id="wp-gran" min="0" max="100"><span class="v" id="wp-gran-v"></span></div>
+    <div class="wp-row"><label>Edge dark</label><input type="range" id="wp-edge" min="0" max="150"><span class="v" id="wp-edge-v"></span></div>
+    <div class="wp-row"><label>Water</label><input type="range" id="wp-water" min="20" max="150"><span class="v" id="wp-water-v"></span></div>
+    <button class="wp-btn primary" id="wet-dry-now">✓ Dry now — bake into frame</button>
+    <div class="wp-sub">Background wash</div>
+    <select class="wp-sel" id="wash-palette"></select>
+    <div class="wp-pal" id="wash-pal-preview"></div>
+    <select class="wp-sel" id="wash-paper"></select>
+    <label style="font-size:10px;color:var(--paper);display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" id="wash-all" checked> Apply to all frames</label>
+    <button class="wp-btn primary" id="wash-go">✨ Generate watercolor wash</button>
+    <button class="wp-btn" id="wash-paint">🎨 Paint on the BG layer</button>
+    <div class="wp-credit">Free &amp; runs on your device — no AI, no accounts. Engine adapted from the MIT-licensed inkwash, WebGL-Fluid-Simulation and Watercolor Playground projects.</div>
   </div>
 
   <!-- PAINT BRUSH COLOUR POPOVER -->
@@ -1702,6 +1941,7 @@ select.ib-sel {
       </div>
     </div>
     <!-- ZOOM HUD -->
+    <button id="btn-back-draw">✏️ Back to drawing</button>
     <div id="zoom-hud">
       <button class="zoom-btn" id="zoom-out">−</button>
       <span id="zoom-label">100%</span>
@@ -1842,6 +2082,8 @@ select.ib-sel {
     <button class="play-btn" id="btn-play">▶</button>
     <button class="play-btn" id="btn-next">▶</button>
     <span id="frame-counter">01 / 24</span>
+    <button class="tl-btn" id="btn-onion-quick" title="Onion skin on/off">🧅 Onion</button>
+    <button class="tl-btn sheet-btn" id="btn-sheet" title="Open exposure sheet">▤ Sheet</button>
     <button class="tl-btn" id="btn-add-frame">+ Frame</button>
     <button class="tl-btn" id="btn-dup-frame">Dup</button>
     <button class="tl-btn" id="btn-del-frame">Del</button>
@@ -2010,6 +2252,414 @@ select.ib-sel {
 <script>
 'use strict';
 
+// ═══════════════════════════════════════════════════════════════════════════
+// WET MEDIA ENGINE — WebGL2 watercolor / wet-ink simulation
+// Free, runs entirely on the user's GPU. No network, no paid services, no AI.
+//
+// Approach adapted from these MIT-licensed open-source projects:
+//   • inkwash — Jonathan Whitaker (MIT) https://github.com/johnowhitaker/inkwash
+//       wetness-gated flow, per-channel optical-density pigment, chromatography
+//       bleed, Beer–Lambert display, edge darkening, granulation
+//   • WebGL-Fluid-Simulation — Pavel Dobryakov (MIT)
+//       Stable-Fluids solver passes (curl / vorticity / divergence / pressure)
+//   • Watercolor Playground — msurguy (MIT) https://github.com/msurguy/watercolor-playground
+//       standing-water + drying model and pigment-in-paper concepts
+// Krita / MyPaint / Ink Studio (GPL) were used for ideas only — no code copied.
+// ═══════════════════════════════════════════════════════════════════════════
+const WetMedia = (() => {
+  let gl = null, cv = null, ok = null, W = 0, H = 0, VW = 0, VH = 0;
+  let ink, wet, vel, prs, dvg, crl;
+  const progs = {};
+  const VS = `#version 300 es
+layout(location=0) in vec2 p; out vec2 vUv;
+void main(){ vUv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
+  const HEAD = `#version 300 es
+precision highp float; precision highp sampler2D;
+in vec2 vUv; out vec4 o;
+`;
+  const FS = {
+    splat: `
+uniform sampler2D uT; uniform vec2 uSim, uA, uB; uniform float uR; uniform vec4 uVal; uniform int uMode;
+float seg(vec2 p, vec2 a, vec2 b){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-4),0.,1.); return length(pa-ba*h); }
+void main(){
+  vec2 p = vUv*uSim; float d = seg(p,uA,uB); float g = exp(-pow(d/uR,3.));
+  vec4 b = texture(uT,vUv);
+  if(uMode==0) o = b + uVal*g;
+  else if(uMode==1) o = max(b, uVal*g);
+  else o = b*(1.-clamp(uVal.x*g,0.,1.));
+}`,
+    clear: `uniform sampler2D uT; uniform float uK; void main(){ o = texture(uT,vUv)*uK; }`,
+    curl: `
+uniform sampler2D uVel; uniform vec2 uVT;
+void main(){
+  float L=texture(uVel,vUv-vec2(uVT.x,0.)).y, R=texture(uVel,vUv+vec2(uVT.x,0.)).y;
+  float T=texture(uVel,vUv+vec2(0.,uVT.y)).x, B=texture(uVel,vUv-vec2(0.,uVT.y)).x;
+  o = vec4(0.5*(R-L-T+B),0.,0.,1.);
+}`,
+    vort: `
+uniform sampler2D uVel, uCurl; uniform vec2 uVT; uniform float uConf, uDt;
+void main(){
+  float L=texture(uCurl,vUv-vec2(uVT.x,0.)).x, R=texture(uCurl,vUv+vec2(uVT.x,0.)).x;
+  float T=texture(uCurl,vUv+vec2(0.,uVT.y)).x, B=texture(uCurl,vUv-vec2(0.,uVT.y)).x;
+  float C=texture(uCurl,vUv).x;
+  vec2 f = 0.5*vec2(abs(T)-abs(B), abs(R)-abs(L));
+  f /= length(f)+1e-4; f *= uConf*C; f.y *= -1.;
+  vec2 v = texture(uVel,vUv).xy + f*uDt;
+  o = vec4(clamp(v,-1000.,1000.),0.,1.);
+}`,
+    div: `
+uniform sampler2D uVel; uniform vec2 uVT;
+void main(){
+  float L=texture(uVel,vUv-vec2(uVT.x,0.)).x, R=texture(uVel,vUv+vec2(uVT.x,0.)).x;
+  float T=texture(uVel,vUv+vec2(0.,uVT.y)).y, B=texture(uVel,vUv-vec2(0.,uVT.y)).y;
+  o = vec4(0.5*(R-L+T-B),0.,0.,1.);
+}`,
+    jac: `
+uniform sampler2D uP, uD; uniform vec2 uVT;
+void main(){
+  float L=texture(uP,vUv-vec2(uVT.x,0.)).x, R=texture(uP,vUv+vec2(uVT.x,0.)).x;
+  float T=texture(uP,vUv+vec2(0.,uVT.y)).x, B=texture(uP,vUv-vec2(0.,uVT.y)).x;
+  o = vec4((L+R+B+T-texture(uD,vUv).x)*0.25,0.,0.,1.);
+}`,
+    grad: `
+uniform sampler2D uP, uVel; uniform vec2 uVT;
+void main(){
+  float L=texture(uP,vUv-vec2(uVT.x,0.)).x, R=texture(uP,vUv+vec2(uVT.x,0.)).x;
+  float T=texture(uP,vUv+vec2(0.,uVT.y)).x, B=texture(uP,vUv-vec2(0.,uVT.y)).x;
+  vec2 v = texture(uVel,vUv).xy - vec2(R-L,T-B);
+  o = vec4(v,0.,1.);
+}`,
+    // velocity advection, confined to wet paper (inkwash: flow only exists where it's wet)
+    advVel: `
+uniform sampler2D uVel, uWet; uniform vec2 uVT; uniform float uDt, uDiss;
+void main(){
+  vec2 v = texture(uVel,vUv).xy;
+  vec2 c = vUv - uDt*v*uVT;
+  vec2 nv = texture(uVel,c).xy*uDiss;
+  float w = texture(uWet,vUv).r;
+  o = vec4(nv*smoothstep(0.005,0.2,w),0.,1.);
+}`,
+    // pigment: advected only as far as the water allows, bleeds per-channel (chromatography)
+    inkStep: `
+uniform sampler2D uInk, uVel, uWet; uniform vec2 uT, uVT; uniform float uDt, uBleed, uChroma, uRad, uAdv;
+void main(){
+  float w = texture(uWet,vUv).r;
+  float mob = smoothstep(0.02,0.45,w);
+  vec4 base = texture(uInk,vUv);
+  if(mob<=0.0){ o = base; return; }
+  vec2 v = texture(uVel,vUv).xy;
+  vec2 c = vUv - uDt*v*uVT*mob*uAdv;
+  vec4 adv = texture(uInk,c);
+  vec2 e = uT*uRad;
+  vec4 nb = 0.25*(texture(uInk,c+vec2(e.x,0.))+texture(uInk,c-vec2(e.x,0.))+texture(uInk,c+vec2(0.,e.y))+texture(uInk,c-vec2(0.,e.y)));
+  vec3 chroma = vec3(1.+0.85*uChroma, 1.+0.15*uChroma, max(0.25,1.-0.65*uChroma));
+  vec3 b = clamp(uBleed*mob*chroma,0.,0.9);
+  o = vec4(mix(adv.rgb,nb.rgb,b),0.);
+}`,
+    // water: reluctant advection, capillary creep, evaporation
+    wetStep: `
+uniform sampler2D uWet, uVel; uniform vec2 uT, uVT; uniform float uDt, uDecay, uCreep, uEvap;
+void main(){
+  vec2 v = texture(uVel,vUv).xy;
+  vec2 c = vUv - uDt*v*uVT*0.6;
+  float w = texture(uWet,c).r;
+  float nb = 0.25*(texture(uWet,vUv+vec2(uT.x,0.)).r+texture(uWet,vUv-vec2(uT.x,0.)).r+texture(uWet,vUv+vec2(0.,uT.y)).r+texture(uWet,vUv-vec2(0.,uT.y)).r);
+  w = mix(w,nb,uCreep);
+  w = w*uDecay - uEvap;
+  o = vec4(max(w,0.),0.,0.,1.);
+}`,
+    // density → paper-and-pigment. Beer–Lambert, granulation, edge darkening.
+    show: `
+uniform sampler2D uInk, uWet; uniform vec2 uT;
+uniform float uStr, uGran, uEdge, uShowWet, uOpaque; uniform vec3 uPaper;
+float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }
+float paperTex(vec2 q){ return 0.5*vn(q*0.30)+0.3*vn(q*0.85+13.)+0.2*vn(q*2.1+7.); }
+void main(){
+  vec3 d = texture(uInk,vUv).rgb;
+  float pn = paperTex(gl_FragCoord.xy);
+  d *= 1.+uGran*(pn-0.5)*2.;
+  vec3 dl=texture(uInk,vUv-vec2(uT.x,0.)).rgb, dr=texture(uInk,vUv+vec2(uT.x,0.)).rgb;
+  vec3 dd=texture(uInk,vUv-vec2(0.,uT.y)).rgb, du=texture(uInk,vUv+vec2(0.,uT.y)).rgb;
+  float gx=dot(dr-dl,vec3(.333)), gy=dot(du-dd,vec3(.333));
+  d *= 1.+uEdge*min(length(vec2(gx,gy))*4.,1.5);
+  d = max(d,0.);
+  vec3 T = exp(-d*uStr);
+  if(uOpaque>0.5){ o = vec4(uPaper*(0.955+0.09*pn)*T,1.); return; }
+  float m = min(T.r,min(T.g,T.b));
+  vec4 c = vec4(T-m, 1.-m);
+  float w = texture(uWet,vUv).r;
+  float ws = uShowWet*smoothstep(0.02,0.5,w)*0.12;
+  c += vec4(vec3(0.35,0.5,0.75)*ws, ws)*(1.-c.a);
+  o = c;
+}`
+  };
+
+  function mkProg(name) {
+    const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(name + ': ' + gl.getShaderInfoLog(s)); return s; };
+    const p = gl.createProgram();
+    gl.attachShader(p, mk(gl.VERTEX_SHADER, VS));
+    gl.attachShader(p, mk(gl.FRAGMENT_SHADER, HEAD + FS[name]));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(name + ' link: ' + gl.getProgramInfoLog(p));
+    return { p, u: {} };
+  }
+  function use(name) {
+    const pr = progs[name] || (progs[name] = mkProg(name));
+    gl.useProgram(pr.p); return pr;
+  }
+  function U(pr, n) {
+    if (!(n in pr.u)) pr.u[n] = gl.getUniformLocation(pr.p, n);
+    return pr.u[n];
+  }
+  function mkTex(w, h, internal, format) {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, gl.HALF_FLOAT, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('FBO incomplete');
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    return { t, f, w, h };
+  }
+  function mkDouble(w, h, internal, format) {
+    const d = { a: mkTex(w, h, internal, format), b: mkTex(w, h, internal, format), w, h };
+    d.read = () => d.a; d.write = () => d.b; d.swap = () => { const t = d.a; d.a = d.b; d.b = t; };
+    return d;
+  }
+  function bindTex(unit, tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); }
+  function target(fbo, w, h) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo ? fbo.f : null); gl.viewport(0, 0, w, h); }
+  function draw() { gl.drawArrays(gl.TRIANGLES, 0, 3); }
+
+  function init(w, h) {
+    // Fit sim to the canvas, capped so very large canvases stay fast on phones
+    const s = Math.min(1, 1280 / Math.max(w, h));
+    W = Math.max(64, Math.round(w * s)); H = Math.max(64, Math.round(h * s));
+    try {
+      if (!cv) {
+        cv = document.createElement('canvas');
+        gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+        if (!gl) { ok = false; return false; }
+        if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) { ok = false; return false; }
+        gl.getExtension('OES_texture_float_linear');
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.disable(gl.BLEND);
+      }
+      cv.width = W; cv.height = H;
+      const k = 256 / Math.min(W, H);
+      VW = Math.max(32, Math.round(W * k)); VH = Math.max(32, Math.round(H * k));
+      ink = mkDouble(W, H, gl.RGBA16F, gl.RGBA);
+      wet = mkDouble(W, H, gl.R16F, gl.RED);
+      vel = mkDouble(VW, VH, gl.RG16F, gl.RG);
+      prs = mkDouble(VW, VH, gl.R16F, gl.RED);
+      dvg = mkTex(VW, VH, gl.R16F, gl.RED);
+      crl = mkTex(VW, VH, gl.R16F, gl.RED);
+      ok = true;
+    } catch (err) { console.warn('WetMedia init failed:', err); ok = false; }
+    return ok;
+  }
+
+  const api = {
+    get ok() { return ok; },
+    get canvas() { return cv; },
+    get size() { return [W, H]; },
+    scale(w, h) { return W / w; },
+    // true if engine exists for this canvas size, else (re)initialise
+    ensure(w, h) {
+      if (ok === false) return false;
+      const s = Math.min(1, 1280 / Math.max(w, h));
+      if (ok && W === Math.max(64, Math.round(w * s)) && H === Math.max(64, Math.round(h * s))) return true;
+      return init(w, h);
+    },
+    reset() {
+      if (!ok) return;
+      for (const f of [ink.a, ink.b, wet.a, wet.b, vel.a, vel.b, prs.a, prs.b]) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+    },
+    // One splat. kind: 'ink' (add density rgb), 'wet' (max), 'vel' (add vec2), 'lift' (multiply down ink)
+    // x,y,x2,y2 in sim pixels, top-left origin
+    splat(kind, x, y, x2, y2, r, val) {
+      if (!ok) return;
+      const pr = use('splat');
+      const ay = H - y, by = H - y2;
+      let dst, mode = 0;
+      if (kind === 'ink') dst = ink; else if (kind === 'wet') { dst = wet; mode = 1; }
+      else if (kind === 'vel') dst = vel; else { dst = ink; mode = 2; }
+      target(dst.write(), dst.w, dst.h);
+      bindTex(0, dst.read().t); gl.uniform1i(U(pr, 'uT'), 0);
+      gl.uniform2f(U(pr, 'uSim'), W, H);
+      gl.uniform2f(U(pr, 'uA'), x, ay); gl.uniform2f(U(pr, 'uB'), x2, by);
+      gl.uniform1f(U(pr, 'uR'), r);
+      gl.uniform4f(U(pr, 'uVal'), val[0] || 0, val[1] || 0, val[2] || 0, val[3] || 0);
+      gl.uniform1i(U(pr, 'uMode'), mode);
+      draw(); dst.swap();
+      if (kind === 'lift') { // lifting also loosens: nothing else to do
+      }
+    },
+    // Advance the simulation by dt seconds. p: {flow, bleed, dry, chroma, creep}
+    step(dt, p) {
+      if (!ok) return;
+      dt = Math.min(dt, 0.04);
+      const VT = [1 / VW, 1 / VH];
+      let pr;
+      // curl
+      pr = use('curl'); target(crl, VW, VH);
+      bindTex(0, vel.read().t); gl.uniform1i(U(pr, 'uVel'), 0); gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]); draw();
+      // vorticity confinement ("flow" = liveliness)
+      pr = use('vort'); target(vel.write(), VW, VH);
+      bindTex(0, vel.read().t); bindTex(1, crl.t);
+      gl.uniform1i(U(pr, 'uVel'), 0); gl.uniform1i(U(pr, 'uCurl'), 1);
+      gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]);
+      gl.uniform1f(U(pr, 'uConf'), 4 + 26 * p.flow); gl.uniform1f(U(pr, 'uDt'), dt); draw(); vel.swap();
+      // divergence
+      pr = use('div'); target(dvg, VW, VH);
+      bindTex(0, vel.read().t); gl.uniform1i(U(pr, 'uVel'), 0); gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]); draw();
+      // pressure warm start
+      pr = use('clear'); target(prs.write(), VW, VH);
+      bindTex(0, prs.read().t); gl.uniform1i(U(pr, 'uT'), 0); gl.uniform1f(U(pr, 'uK'), 0.8); draw(); prs.swap();
+      // jacobi
+      pr = use('jac');
+      gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]);
+      bindTex(1, dvg.t); gl.uniform1i(U(pr, 'uD'), 1); gl.uniform1i(U(pr, 'uP'), 0);
+      const iters = p.iters || 20;
+      for (let i = 0; i < iters; i++) {
+        target(prs.write(), VW, VH); bindTex(0, prs.read().t); draw(); prs.swap();
+      }
+      // gradient subtract
+      pr = use('grad'); target(vel.write(), VW, VH);
+      bindTex(0, prs.read().t); bindTex(1, vel.read().t);
+      gl.uniform1i(U(pr, 'uP'), 0); gl.uniform1i(U(pr, 'uVel'), 1); gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]); draw(); vel.swap();
+      // advect velocity (wet-gated)
+      pr = use('advVel'); target(vel.write(), VW, VH);
+      bindTex(0, vel.read().t); bindTex(1, wet.read().t);
+      gl.uniform1i(U(pr, 'uVel'), 0); gl.uniform1i(U(pr, 'uWet'), 1);
+      gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]); gl.uniform1f(U(pr, 'uDt'), dt * 60);
+      gl.uniform1f(U(pr, 'uDiss'), Math.pow(0.90 + 0.085 * p.flow, dt * 60)); draw(); vel.swap();
+      // pigment
+      pr = use('inkStep'); target(ink.write(), W, H);
+      bindTex(0, ink.read().t); bindTex(1, vel.read().t); bindTex(2, wet.read().t);
+      gl.uniform1i(U(pr, 'uInk'), 0); gl.uniform1i(U(pr, 'uVel'), 1); gl.uniform1i(U(pr, 'uWet'), 2);
+      gl.uniform2f(U(pr, 'uT'), 1 / W, 1 / H); gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]);
+      gl.uniform1f(U(pr, 'uDt'), dt * 60); gl.uniform1f(U(pr, 'uBleed'), p.bleed * dt * 60);
+      gl.uniform1f(U(pr, 'uChroma'), p.chroma); gl.uniform1f(U(pr, 'uRad'), 1.5);
+      gl.uniform1f(U(pr, 'uAdv'), 0.7); draw(); ink.swap();
+      // water
+      pr = use('wetStep'); target(wet.write(), W, H);
+      bindTex(0, wet.read().t); bindTex(1, vel.read().t);
+      gl.uniform1i(U(pr, 'uWet'), 0); gl.uniform1i(U(pr, 'uVel'), 1);
+      gl.uniform2f(U(pr, 'uT'), 1 / W, 1 / H); gl.uniform2f(U(pr, 'uVT'), VT[0], VT[1]);
+      gl.uniform1f(U(pr, 'uDt'), dt * 60);
+      gl.uniform1f(U(pr, 'uDecay'), Math.exp(-dt / Math.max(0.5, p.dry * 0.45)));
+      gl.uniform1f(U(pr, 'uCreep'), (p.creep == null ? 0.05 : p.creep) * dt * 60);
+      gl.uniform1f(U(pr, 'uEvap'), 0.0012 * dt * 60); draw(); wet.swap();
+    },
+    // Render to the GL canvas. opts: {str, gran, edge, showWet, opaque, paper:[r,g,b]}
+    render(o) {
+      if (!ok) return;
+      const pr = use('show'); target(null, W, H);
+      bindTex(0, ink.read().t); bindTex(1, wet.read().t);
+      gl.uniform1i(U(pr, 'uInk'), 0); gl.uniform1i(U(pr, 'uWet'), 1);
+      gl.uniform2f(U(pr, 'uT'), 1 / W, 1 / H);
+      gl.uniform1f(U(pr, 'uStr'), o.str == null ? 1 : o.str);
+      gl.uniform1f(U(pr, 'uGran'), o.gran == null ? 0.25 : o.gran);
+      gl.uniform1f(U(pr, 'uEdge'), o.edge == null ? 0.8 : o.edge);
+      gl.uniform1f(U(pr, 'uShowWet'), o.showWet ? 1 : 0);
+      gl.uniform1f(U(pr, 'uOpaque'), o.opaque ? 1 : 0);
+      const pa = o.paper || [0.96, 0.94, 0.89];
+      gl.uniform3f(U(pr, 'uPaper'), pa[0], pa[1], pa[2]);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      draw();
+    }
+  };
+  return api;
+})();
+
+// ── Brush layer: turns pointer segments into splats ──────────────────────────
+const WetBrush = {
+  carry: 0,
+  MEDIA: {
+    //            radius = bs*rk+r0   ink load  water  push  chroma
+    watercolor: { rk: 1.5, r0: 3.0, load: 0.55, wet: 0.55, push: 0.45, chroma: 0.18 },
+    wetink:     { rk: 0.8, r0: 1.0, load: 1.7,  wet: 0.30, push: 0.12, chroma: 0.65 },
+    water:      { rk: 2.2, r0: 4.0, load: 0.0,  wet: 1.00, push: 1.30, chroma: 0.18 },
+    lift:       { rk: 1.7, r0: 3.0, load: 0.0,  wet: 0.45, push: 0.20, chroma: 0.18 }
+  },
+  hexDensity(hex) {
+    const n = parseInt(hex.replace('#', ''), 16);
+    const c = [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+    return c.map(v => -Math.log(Math.max(v, 0.045)));   // optical density per channel
+  },
+  radius(medium, bs, pr) {
+    const m = this.MEDIA[medium];
+    return (bs * m.rk + m.r0) * (0.75 + 0.45 * pr);
+  },
+  // a→b in CANVAS pixels. st: {size, opacity, color, water} ; sc: sim scale
+  segment(medium, ax, ay, bx, by, pr, st, sc) {
+    const m = this.MEDIA[medium]; if (!m || !WetMedia.ok) return;
+    const rad = this.radius(medium, st.size, pr) * sc;
+    const dx = (bx - ax) * sc, dy = (by - ay) * sc;
+    const x0 = ax * sc, y0 = ay * sc;
+    const len = Math.hypot(dx, dy);
+    const sp = Math.max(1, rad * 0.45);
+    const dens = this.hexDensity(st.color);
+    const waterK = st.water == null ? 1 : st.water;
+    const norm = sp / (1.77 * rad);
+    // velocity impulse in sim-cells for this segment (spread across the stamps)
+    const vk = (m.push * 0.2);
+    const n0 = len > 0 ? Math.max(0, Math.floor((this.carry + len) / sp)) : 1;
+    let pos = sp - this.carry, count = 0;
+    const emit = (x, y) => {
+      if (m.load > 0) {
+        const l = m.load * st.opacity * (0.55 + 0.7 * pr) * norm * 2.3;
+        WetMedia.splat('ink', x, y, x, y, rad, [dens[0] * l, dens[1] * l, dens[2] * l, 0]);
+      }
+      if (medium === 'lift') WetMedia.splat('lift', x, y, x, y, rad, [0.32 * st.opacity, 0, 0, 0]);
+      WetMedia.splat('wet', x, y, x, y, rad * 1.15, [Math.min(1.2, m.wet * waterK * (0.7 + 0.5 * pr)), 0, 0, 0]);
+      if (len > 0.5) WetMedia.splat('vel', x, y, x, y, rad * 1.2, [dx / Math.max(1, n0) * vk, -dy / Math.max(1, n0) * vk, 0, 0]);
+    };
+    if (len < 0.01) { if (this.carry === 0) emit(x0, y0); return; }
+    while (pos <= len && count < 40) { const t = pos / len; emit(x0 + dx * t, y0 + dy * t); pos += sp; count++; }
+    this.carry = len - (pos - sp);
+    if (this.carry < 0) this.carry = 0;
+  },
+  // stationary dwell: ink keeps feeding → bloom
+  dwell(medium, x, y, pr, st, sc) {
+    const m = this.MEDIA[medium]; if (!m || !WetMedia.ok || m.load <= 0) return;
+    const rad = this.radius(medium, st.size, pr) * sc, dens = this.hexDensity(st.color);
+    const l = m.load * st.opacity * 0.07;
+    WetMedia.splat('ink', x * sc, y * sc, x * sc, y * sc, rad * 0.8, [dens[0] * l, dens[1] * l, dens[2] * l, 0]);
+    WetMedia.splat('wet', x * sc, y * sc, x * sc, y * sc, rad * 1.1, [m.wet * 0.5, 0, 0, 0]);
+  }
+};
+
+// ── Presets for the background wash generator ────────────────────────────────
+const WASH_PALETTES = {
+  'Ottawa dusk':     ['#2b4a7a', '#7a4a8a', '#d9776a', '#f2b66d'],
+  'Rideau winter':   ['#5b8db8', '#9cc3d9', '#2c4a63', '#b7c4cc'],
+  'Gatineau autumn': ['#b5541c', '#d9a21b', '#6b7a2a', '#8c2f1b'],
+  'Expo 67 pop':     ['#e0462f', '#2a6fb0', '#f2c230', '#2f9e6b'],
+  'Tiki lagoon':     ['#1f8a8a', '#e9a03b', '#c24a5a', '#3b2a4a'],
+  'Sepia archive':   ['#7a5a3a', '#b08a5a', '#4a3a2a', '#c9a97a']
+};
+const WASH_PAPERS = {
+  'Cream':     [0.96, 0.94, 0.89],
+  'Bright':    [0.985, 0.985, 0.975],
+  'Kraft':     [0.80, 0.69, 0.53],
+  'Blue-grey': [0.88, 0.90, 0.92]
+};
+
 const PENCIL_COLORS = {
   blue:  '#6ab0d4',
   red:   '#d45a5a',
@@ -2026,10 +2676,16 @@ const app = {
   color: PENCIL_COLORS.blue,
   brushSize: 4,
   brushOpacity: 0.9,
+  medium: 'dry',   // 'dry' | 'watercolor' | 'wetink' | 'water' | 'lift'
+  wetSettings: { flow: 0.5, bleed: 0.35, dry: 4, gran: 0.25, edge: 0.8, water: 1 },
+  washPalette: 'Ottawa dusk', washPaper: 'Cream',
+  _wet: { active:false, down:false, committing:false, base:null, layerId:null, frame:-1, raf:0, tPrev:0, lastEvt:0, lastMove:0, lx:0, ly:0, lt:0, lpr:0.7 },
   stabilize: 5,           // 0-10: maps to perfect-freehand streamline (0.0-0.8)
   stabBuffer: [],
   stabPoint: null,
   stabRafId: null,
+  _paperPattern: null,    // CanvasPattern — paper grain for pencil blending
+  _lastVelocity: 0,       // tracked for velocity-to-width in ink
   drawing: false,
   lastX: 0, lastY: 0,
   points: [],             // accumulated [x, y, pressure] triples for current stroke
@@ -2095,7 +2751,11 @@ const app = {
 
   audioBuffer: null,
   audioCtx: null,
-  audioFile: null,          // keep reference for re-transcription
+  audioFile: null,
+  _audioSource: null,
+  _playRaf: null,
+  _playStartFrame: 0,
+  _playStartTime: 0,
   transcription: null,      // Groq word-level result
   phonemeSheet: [],         // [{frame, timecode, word, phonemes, mouthShape, notes}]
   // Mouth Shape Library — user-drawn PNGs keyed by shape name
@@ -2157,8 +2817,9 @@ const app = {
       this._pfhReady = true;
       this.toast('✓ Ink engine ready');
     }, {once: true});
-    // Fallback: if already loaded
     if (window._pfhGetStroke) this._pfhReady = true;
+    // Generate paper grain texture for pencil multiply blending
+    this._buildPaperPattern();
     this.toast('Welcome to Flipbook Studio ✏️');
   },
 
@@ -2241,9 +2902,11 @@ const app = {
     this.layers.forEach((l, i) => {
       const row = document.createElement('div');
       row.className = 'layer-row' + (i === this.activeLayer ? ' active' : '');
-      row.innerHTML = `<span class="layer-eye ${l.visible?'on':''}" data-i="${i}">👁</span><div class="layer-color" style="background:${l.color}"></div><span class="layer-name">${l.name}</span><span style="font-size:10px">${l.locked?'🔒':''}</span>`;
+      row.innerHTML = `<span class="layer-eye ${l.visible?'on':''}" data-i="${i}">👁</span><div class="layer-color" style="background:${l.color}"></div><span class="layer-name">${l.name}</span><span class="layer-lock" style="font-size:11px;cursor:pointer;min-width:16px;text-align:center">${l.locked?'🔒':(l.isLipSync||l.isStopMot?'':'🔓')}</span>`;
       row.addEventListener('click', e => {
         if (e.target.classList.contains('layer-eye')) { l.visible=!l.visible; this.renderLayerList(); this.loadFrame(); return; }
+        if (e.target.classList.contains('layer-lock') && !l.isLipSync && !l.isStopMot) { l.locked=!l.locked; this.renderLayerList(); this.toast(l.name+(l.locked?' locked':' unlocked')); return; }
+        if (this._wet.active) this._wetCommit();
         this.activeLayer = i;
         this.renderLayerList();
       });
@@ -2628,6 +3291,7 @@ const app = {
   },
 
   loadFrame() {
+    if (this._wet.active && !this._wet.committing) this._wetCommit();
     this.syncBuffers();
     this.composite();
     this._drawStopMotFrame(this.currentFrame);
@@ -2640,6 +3304,7 @@ const app = {
   },
 
   saveActiveLayer() {
+    if (this._wet.active && !this._wet.committing) this._wetCommit();
     const l = this.layers[this.activeLayer];
     if (!l || l.locked) return;
     const buf = this.layerBuffers[l.id];
@@ -2663,6 +3328,8 @@ const app = {
     this.scrollTimelineToFrame(n);
     // Sync scrub strip
     if (this._scrubUpdate) this._scrubUpdate();
+    // If playing, audio is synced via rAF loop; if scrubbing while stopped, silence
+    // (audio restarts from new position when play is pressed)
     // Sync ib nav display if panel is open
     const ibPanel = document.getElementById('inbetween-panel');
     if (ibPanel && ibPanel.classList.contains('open')) {
@@ -2680,6 +3347,7 @@ const app = {
   },
 
   addFrame() {
+    if (this._wet.active) this._wetCommit();
     const f = this.makeEmptyFrame();
     this.frames.splice(this.currentFrame+1, 0, f);
     this.rotoFrames.splice(this.currentFrame+1, 0, null);
@@ -2690,6 +3358,7 @@ const app = {
   },
 
   dupFrame() {
+    if (this._wet.active) this._wetCommit();
     const src = this.frames[this.currentFrame];
     const f = {};
     this.layers.forEach(l => { f[l.id] = src[l.id] ? new ImageData(new Uint8ClampedArray(src[l.id].data), src[l.id].width, src[l.id].height) : null; });
@@ -2702,6 +3371,7 @@ const app = {
   },
 
   deleteFrame() {
+    if (this._wet.active) this._wetCommit();
     if (this.frames.length<=1) { this.toast('Cannot delete last frame'); return; }
     this.frames.splice(this.currentFrame,1);
     this.rotoFrames.splice(this.currentFrame,1);
@@ -2731,6 +3401,30 @@ const app = {
     return [canvasX, canvasY];
   },
 
+  fitStage(max) {
+    const wrap = document.getElementById('canvas-wrap');
+    const z = Math.min((wrap.clientWidth-20)/this.W, (wrap.clientHeight-20)/this.H, max||1);
+    this.zoom = Math.max(0.1, z); this.panX = 0; this.panY = 0; this.applyZoom();
+  },
+  _refit() {
+    requestAnimationFrame(()=>requestAnimationFrame(()=>this.fitStage(document.body.classList.contains('focus')?8:1)));
+  },
+  toggleFocus() {
+    this._wetCommit && this._wetCommit();
+    document.body.classList.remove('sheet-open');
+    const on = document.body.classList.toggle('focus');
+    document.getElementById('btn-focus').classList.toggle('on', on);
+    this._refit();
+  },
+  toggleSheet(force) {
+    this._wetCommit && this._wetCommit();
+    document.body.classList.remove('focus');
+    document.getElementById('btn-focus').classList.remove('on');
+    const on = document.body.classList.toggle('sheet-open', force);
+    document.getElementById('btn-sheet').classList.toggle('on', on);
+    this._refit();
+    if (on) setTimeout(()=>{ const cur=document.querySelector('#timeline-scroll'); if(cur) cur.scrollLeft=Math.max(0,(this.currentFrame||0)*20-80); },200);
+  },
   applyZoom() {
     const container = document.getElementById('canvas-container');
     container.style.transform = `translate(${this.panX}px, ${this.panY}px) scale(${this.zoom})`;
@@ -2775,19 +3469,47 @@ const app = {
 
   // perfect-freehand options based on current brush settings
   _pfhOptions() {
-    // SM slider (0-10) maps to streamline (0.0-0.80) — higher = smoother/laggier
-    const streamline = this.stabilize / 12.5;
-    // Taper: longer end taper gives the brush tail feel
+    // Dept-aware options based on research-backed principles:
+    //
+    // INK:    high streamline (SM slider), strong thinning, long taper
+    //         — velocity-to-width: fast = thin (ink starves), slow = thick (ink bleeds)
+    //
+    // ROUGH:  low streamline (preserve hand tremor — that's what makes pencil organic),
+    //         lighter thinning, shorter taper — pencil doesn't taper like a brush
+    //
+    const isInk   = this.dept === 'ink';
+    const isRough = this.dept === 'rough';
+
+    // SM slider: ink uses it fully (0-10 → 0.0-0.80 streamline)
+    //            rough: cap at 0.25 so hand character is preserved
+    const streamline = isRough
+      ? Math.min(0.25, this.stabilize / 12.5)
+      : this.stabilize / 12.5;
+
     return {
-      size: this.brushSize * 2,       // PFH size = diameter, our brushSize = radius equiv
-      thinning: 0.55,                 // how much pressure/velocity thins the stroke
-      smoothing: 0.45,                // spline smoothing — keeps line fluid
-      streamline,                     // weighted avg of input points — SM control
-      simulatePressure: true,         // velocity → pressure simulation (mobile has no hardware pressure)
+      size: this.brushSize * 2,
+
+      // Velocity-to-width: how much speed thins the stroke
+      // Ink: high thinning — matches Procreate's velocity-to-width algorithm
+      //      (fast strokes thin dramatically, slow strokes fatten)
+      // Rough: lower thinning — pencil varies less dramatically with speed
+      thinning: isInk ? 0.65 : 0.35,
+
+      // Spline smoothing: ink high (clean curves), pencil low (keep wobble)
+      smoothing: isInk ? 0.5 : 0.2,
+
+      streamline,
+
+      // Simulate pressure from velocity — works well for finger drawing on mobile
+      simulatePressure: true,
+
       easing: t => t,
-      last: true,                     // finalize stroke shape on pen-up
-      start: { cap: true, taper: this.brushSize * 1.5, easing: t => t*t },
-      end:   { cap: true, taper: this.brushSize * 3.0, easing: t => t*t*t },
+      last: true,
+
+      // Ink: long elegant taper (brush/nib feel, t³ for sharp tail)
+      // Rough: short taper (pencil marks start and end more bluntly)
+      start: { cap: true, taper: isInk ? this.brushSize * 1.5 : this.brushSize * 0.5, easing: t => t*t },
+      end:   { cap: true, taper: isInk ? this.brushSize * 3.0 : this.brushSize * 0.8, easing: t => isInk ? t*t*t : t*t },
     };
   },
 
@@ -2816,10 +3538,19 @@ const app = {
     if (!pathStr) return;
 
     ctx.save();
-    ctx.globalAlpha = this.brushOpacity;
-    ctx.globalCompositeOperation = 'source-over';
+    if (this.dept === 'rough') {
+      // Pencil: multiply blending — strokes darken like graphite buildup
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = Math.min(0.92, this.brushOpacity * 0.85);
+      ctx.shadowColor = this.color;
+      ctx.shadowBlur  = 1.5;  // soft graphite scatter on paper peaks
+    } else {
+      // Ink: clean opaque fill, no bleed
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = this.brushOpacity;
+      ctx.shadowBlur  = 0;
+    }
     ctx.fillStyle = this.color;
-    ctx.shadowBlur = 0;
     ctx.fill(new Path2D(pathStr));
     ctx.restore();
   },
@@ -2829,8 +3560,10 @@ const app = {
     if (e.touches && e.touches.length >= 2) { if (!this._selPinchActive) this._startPinch(e); return; }
     const l = this.layers[this.activeLayer];
     if (!l || l.locked) { this.toast(l ? 'Layer is locked' : 'No layer'); return; }
+    if (this._wet.active && !this._wetOn()) this._wetCommit();
     if (this.tool === 'fill') { const [x,y]=this.getPos(e); this.floodFill(Math.round(x),Math.round(y)); return; }
     const ctx = this.activeCtx(); if (!ctx) return;
+    if (this._wetOn() && this._wetStart(e)) return;
 
     this.drawing = true;
     this.pushUndo();
@@ -2864,23 +3597,35 @@ const app = {
     e.preventDefault();
     if (e.touches && e.touches.length >= 2) { if (!this._selPinchActive) this._doPinch(e); return; }
     if (!this.drawing) return;
+    if (this._wet.down) { this._wetMove(e); return; }
 
     const [rx, ry] = this.getPos(e);
     const pressure = e.pressure > 0 ? e.pressure : 0.5;
 
     if (this._usePFH()) {
       // ── PERFECT-FREEHAND PATH ──
-      // Stabilizer: weighted average of raw input (streamline handled inside PFH)
-      if (this.stabilize > 0) {
-        this.stabBuffer.push([rx, ry]);
-        const lag = Math.max(2, Math.round(this.stabilize / 2));
-        const win = this.stabBuffer.slice(-lag);
-        let wx=0,wy=0,ws=0;
+      // Two-stage smoothing (ink dept):
+      //   Stage 1: 5-point moving average — removes high-frequency jitter
+      //            before PFH sees the data (research-recommended for ink)
+      //   Stage 2: PFH's own streamline parameter — spline smoothing
+      //
+      // Rough dept: minimal pre-smoothing — preserve hand tremor
+      this.stabBuffer.push([rx, ry]);
+
+      let smoothX = rx, smoothY = ry;
+      if (this.dept === 'ink' && this.stabilize > 0) {
+        // 5-point weighted moving average (weights: 1,2,3,4,5)
+        const win = this.stabBuffer.slice(-5);
+        let wx=0, wy=0, ws=0;
         win.forEach(([px,py],i)=>{ const w=i+1; wx+=px*w; wy+=py*w; ws+=w; });
-        this.points.push([wx/ws, wy/ws, pressure]);
-      } else {
-        this.points.push([rx, ry, pressure]);
+        smoothX = wx/ws; smoothY = wy/ws;
+      } else if (this.dept === 'rough' && this.stabilize > 3) {
+        // Pencil: very light averaging — just take last 2 points
+        const win = this.stabBuffer.slice(-2);
+        smoothX = (win[0][0]+win[win.length-1][0])/2;
+        smoothY = (win[0][1]+win[win.length-1][1])/2;
       }
+      this.points.push([smoothX, smoothY, pressure]);
 
       // Live preview: clear layer buffer back to saved state, re-render PFH stroke
       const ctx = this.activeCtx(); if (!ctx) return;
@@ -2932,6 +3677,11 @@ const app = {
       }
     } else {
       this.applyDrawStyle(ctx, this.brushSize);
+      // Introduce tiny random width jitter for pencil — simulates
+      // the irregular pressure of a real pencil tip on paper
+      if (this.dept === 'rough') {
+        ctx.lineWidth = Math.max(0.5, this.brushSize * (0.8 + Math.random() * 0.4));
+      }
       if (pts.length >= 3) {
         ctx.beginPath();
         ctx.moveTo(pts[pts.length-3][0], pts[pts.length-3][1]);
@@ -2955,6 +3705,7 @@ const app = {
     if (!this.drawing) return;
     this.drawing = false;
     this._pinchStartDist = null;
+    if (this._wet.down) { this._wet.down = false; this._wet.lastEvt = performance.now(); return; }
 
     if (this._usePFH()) {
       // Final render: commit the complete PFH stroke to the layer buffer
@@ -3024,17 +3775,70 @@ const app = {
     this.applyZoom();
   },
 
+  // Build a seamless paper grain pattern using Canvas noise
+  // Graphite (pencil) in multiply mode catches on the light peaks of this texture,
+  // producing a realistic hand-drawn feel without a shader pipeline.
+  _buildPaperPattern() {
+    const sz = 128; // tile size
+    const grain = new OffscreenCanvas(sz, sz);
+    const gc = grain.getContext('2d');
+
+    // Off-white base
+    gc.fillStyle = '#f8f4ee';
+    gc.fillRect(0, 0, sz, sz);
+
+    // Layered noise: coarse grain + fine grain + micro fibre lines
+    const imgData = gc.getImageData(0, 0, sz, sz);
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const x = (i/4) % sz, y = Math.floor((i/4) / sz);
+      // Coarse noise (simulates paper fibres)
+      const coarse = (Math.sin(x * 0.7 + y * 1.3) * 0.5 + 0.5) * 18;
+      // Fine grain
+      const fine = (Math.random() * 14);
+      // Horizontal micro-lines (chain lines in laid paper)
+      const line = (y % 6 < 1) ? 8 : 0;
+      const v = Math.min(255, 230 + coarse + fine - line);
+      d[i] = d[i+1] = d[i+2] = v;
+      d[i+3] = 255;
+    }
+    gc.putImageData(imgData, 0, 0);
+
+    // Create a repeating pattern
+    const tmpCanvas = document.createElement('canvas');
+    tmpCanvas.width = sz; tmpCanvas.height = sz;
+    tmpCanvas.getContext('2d').drawImage(grain, 0, 0);
+    this._paperPattern = tmpCanvas;
+  },
+
   applyDrawStyle(ctx, width) {
-    ctx.globalAlpha = this.brushOpacity;
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = this.color;
-    ctx.fillStyle = this.color;
     ctx.lineWidth = width || this.brushSize;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    // Pencil gets a subtle texture shadow; ink pen stays clean
-    ctx.shadowColor = this.tool === 'pencil' ? this.color : 'transparent';
-    ctx.shadowBlur  = this.tool === 'pencil' ? 0.8 : 0;
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'transparent';
+
+    if (this.dept === 'rough') {
+      // ── PENCIL: multiply blending for graphite-on-paper feel ──
+      // 'multiply' darkens where strokes overlap, exactly like real pencil buildup.
+      // Light pressure = thin strokes that let paper texture show through.
+      // Dark areas accumulate naturally with each pass.
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = Math.min(0.92, this.brushOpacity * 0.85);
+      ctx.strokeStyle = this.color;
+      ctx.fillStyle   = this.color;
+      // Subtle paper texture interaction: micro-jitter the stroke
+      // (shadow creates a soft halo mimicking graphite scatter on peaks)
+      ctx.shadowColor = this.color;
+      ctx.shadowBlur  = 1.2;
+
+    } else {
+      // ── INK / PAINT: clean source-over ──
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha  = this.brushOpacity;
+      ctx.strokeStyle  = this.color;
+      ctx.fillStyle    = this.color;
+    }
   },
 
   setDrawStyle(ctx) { this.applyDrawStyle(ctx || this.activeCtx(), this.brushSize); },
@@ -3244,7 +4048,9 @@ const app = {
   async importAudio(file) {
     this.toast('Analysing audio…');
     this.audioFile = file;
-    this.audioCtx = this.audioCtx || new AudioContext();
+    this.audioCtx = this.audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    // Resume context — needed if created before a user gesture
+    if (this.audioCtx.state === 'suspended') await this.audioCtx.resume();
     const ab = await file.arrayBuffer();
     this.audioBuffer = await this.audioCtx.decodeAudioData(ab);
     this.buildWaveform();
@@ -3280,17 +4086,97 @@ const app = {
   // ─── PHONEME / EXPOSURE SHEET ───
 
   // Preston Blair mouth shapes and their canonical phoneme groups
+  // Preston Blair 10-shape mouth chart — phoneme routing and SVG paths
+  // Paths drawn in 24×20 viewBox, cx=12 cy=10
+  // Each path string uses two arcs: upper lip + lower lip
+  // so the shapes are visually distinct and correct
   MOUTH_SHAPES: {
-    'REST': { phonemes: ['SIL','SP',''],       desc: 'Rest / silence',    path: 'M4,10 Q12,12 20,10' },
-    'MBP':  { phonemes: ['M','B','P'],         desc: 'M, B, P — lips together', path: 'M4,10 Q12,9 20,10' },
-    'EE':   { phonemes: ['IY','IH','EH','AE'], desc: 'EE, IH — wide smile', path: 'M3,10 Q12,6 21,10' },
-    'OH':   { phonemes: ['OW','AO','AA','AH'], desc: 'OH, AH — open oval', path: 'M8,7 Q12,14 16,7' },
-    'OOH':  { phonemes: ['UW','UH','OY','AW'], desc: 'OOH, OO — pursed', path: 'M9,8 Q12,13 15,8' },
-    'FV':   { phonemes: ['F','V'],             desc: 'F, V — teeth on lip', path: 'M4,8 Q12,10 20,8 L20,11 Q12,9 4,11 Z' },
-    'LTH':  { phonemes: ['L','TH','DH','D','N','T','S','Z','SH','ZH','CH','JH'], desc: 'L, TH — tongue tip', path: 'M5,10 Q12,6 19,10 Q12,8 5,10' },
-    'WQ':   { phonemes: ['W','R','Y'],         desc: 'W, R — small round', path: 'M9,9 Q12,13 15,9' },
-    'AH':   { phonemes: ['AH','AY','EY','OY'], desc: 'AH — dropped jaw', path: 'M6,8 Q12,15 18,8' },
-    'ER':   { phonemes: ['ER','AX','IX'],      desc: 'ER — relaxed open', path: 'M6,9 Q12,13 18,9' },
+
+    // ── REST: lips gently closed, slight downward curve at corners
+    //    Upper lip: flat with slight bow. Lower lip: slight drop in middle.
+    //    NO opening — lips touch.
+    'REST': {
+      phonemes: ['SIL', 'SP', ''],
+      desc: 'Rest / silence — lips gently closed',
+      path: 'M4,9.5 Q8,8.5 12,9 Q16,8.5 20,9.5 Q16,11 12,11.5 Q8,11 4,9.5 Z'
+    },
+
+    // ── MBP: lips pressed together, FLAT — no curve, a straight horizontal seal
+    //    Distinctive because it is the ONLY shape with a perfectly flat closed line.
+    'MBP': {
+      phonemes: ['M', 'B', 'P'],
+      desc: 'M, B, P — lips pressed flat together',
+      path: 'M3,9 Q12,8.2 21,9 Q12,10 3,9 Z'
+    },
+
+    // ── EE: WIDE open smile, upper teeth visible, corners stretched far apart
+    //    Upper lip: high wide arc. Lower lip: drops to show teeth gap.
+    //    Key feature: very WIDE, corners far out, clear teeth gap.
+    'EE': {
+      phonemes: ['IY', 'IH', 'EH', 'AE'],
+      desc: 'EE, IH — wide smile, teeth showing',
+      path: 'M2,9 Q12,6.5 22,9 Q22,10 12,11.5 Q2,10 2,9 Z'
+    },
+
+    // ── OH: medium open oval — round and symmetrical, moderate width and height
+    //    Lips form an oval ring. Distinctly rounder than AH.
+    'OH': {
+      phonemes: ['OW', 'AO', 'AA'],
+      desc: 'OH, OW — round open oval',
+      path: 'M8,6.5 Q12,5 16,6.5 Q18,10 16,13.5 Q12,15 8,13.5 Q6,10 8,6.5 Z'
+    },
+
+    // ── OOH: small PURSED circle — tighter and narrower than OH
+    //    Lips pucker forward, very small opening.
+    'OOH': {
+      phonemes: ['UW', 'UH', 'OY', 'AW'],
+      desc: 'OOH, UW — small pursed circle',
+      path: 'M9.5,8 Q12,6.5 14.5,8 Q16,10 14.5,12 Q12,13.5 9.5,12 Q8,10 9.5,8 Z'
+    },
+
+    // ── FV: upper teeth rest on lower lip — distinctive notched shape
+    //    Upper lip curves normally, lower lip is pushed down by upper teeth.
+    //    Key feature: the upper line is straight/flat (teeth edge), lower dips.
+    'FV': {
+      phonemes: ['F', 'V'],
+      desc: 'F, V — upper teeth on lower lip',
+      path: 'M4,8.5 Q12,8 20,8.5 L20,9.5 Q16,12.5 12,13 Q8,12.5 4,9.5 Z'
+    },
+
+    // ── LTH: open mouth with tongue tip visible between teeth
+    //    Lips parted, tongue shows at the front between upper and lower teeth.
+    //    Key feature: the gap has a small raised bump in the centre (tongue tip).
+    'LTH': {
+      phonemes: ['L', 'TH', 'DH', 'D', 'N', 'T', 'S', 'Z', 'SH', 'ZH', 'CH', 'JH'],
+      desc: 'L, TH — tongue tip visible between teeth',
+      path: 'M5,8.5 Q12,7 19,8.5 Q16,10.5 13.5,10 Q12,10.8 10.5,10 Q8,10.5 5,8.5 Z'
+    },
+
+    // ── WQ: very small tight round — smaller than OOH
+    //    Extreme pursing for W and R sounds. Tiniest opening.
+    'WQ': {
+      phonemes: ['W', 'R', 'Y'],
+      desc: 'W, R — very small tight round',
+      path: 'M10,9 Q12,7.5 14,9 Q15,10 14,11 Q12,12.5 10,11 Q9,10 10,9 Z'
+    },
+
+    // ── AH: WIDE open dropped jaw — wider and taller opening than OH
+    //    Upper lip stays relatively high, lower jaw drops far down.
+    //    Key feature: WIDE oval, flatter at top than OH, much taller.
+    'AH': {
+      phonemes: ['AH', 'AY', 'EY'],
+      desc: 'AH — wide open, jaw dropped',
+      path: 'M6,7 Q12,5.5 18,7 Q20,10 18,14 Q12,16 6,14 Q4,10 6,7 Z'
+    },
+
+    // ── ER: relaxed open — irregular, slightly asymmetric
+    //    Between REST and EE, relaxed natural speech position.
+    //    Lips slightly apart, not smiling, not open wide.
+    'ER': {
+      phonemes: ['ER', 'AX', 'IX'],
+      desc: 'ER — relaxed, slightly open',
+      path: 'M5.5,9 Q12,7.5 18.5,9 Q18,11.5 12,13 Q6,11.5 5.5,9 Z'
+    },
   },
 
   // Compact CMU-style dict: word → ARPAbet phoneme array
@@ -3402,20 +4288,47 @@ const app = {
 
   // Map a single ARPAbet phoneme to a Preston Blair mouth shape key
   phonemeToMouth(ph) {
+    // First: direct match in MOUTH_SHAPES phoneme arrays
     for (const [shape, data] of Object.entries(this.MOUTH_SHAPES)) {
       if (data.phonemes.includes(ph)) return shape;
     }
-    // Fallback heuristics for unlisted phones
-    if (['B','P','M'].some(x=>ph.startsWith(x))) return 'MBP';
-    if (['F','V'].some(x=>ph.startsWith(x))) return 'FV';
-    if (['L','TH','DH','S','Z','SH','N','T','D'].some(x=>ph.startsWith(x))) return 'LTH';
-    if (['W','R','Y'].some(x=>ph.startsWith(x))) return 'WQ';
-    if (['IY','IH','EH','AE'].some(x=>ph.startsWith(x))) return 'EE';
-    if (['OW','AO','AA'].some(x=>ph.startsWith(x))) return 'OH';
-    if (['UW','UH'].some(x=>ph.startsWith(x))) return 'OOH';
-    if (ph.startsWith('AH') || ph.startsWith('AY') || ph.startsWith('EY')) return 'AH';
-    if (ph.startsWith('ER') || ph.startsWith('AX')) return 'ER';
-    return 'REST';
+    // Complete ARPAbet fallback table — every phoneme gets a clear home
+    const table = {
+      // Vowels
+      'AA':'OH',  // "father" — open oval
+      'AE':'EE',  // "cat" — wide
+      'AH':'AH',  // "but/about" — dropped jaw
+      'AO':'OH',  // "law" — open oval
+      'AW':'OOH', // "cow" — pursed
+      'AX':'ER',  // unstressed schwa — relaxed
+      'AY':'AH',  // "my" — dropped jaw
+      'EH':'EE',  // "bed" — wide
+      'ER':'ER',  // "bird" — relaxed
+      'EY':'AH',  // "say" — dropped jaw
+      'IH':'EE',  // "bit" — wide
+      'IY':'EE',  // "bee" — wide
+      'IX':'ER',  // unstressed "i"
+      'OW':'OH',  // "boat" — oval
+      'OY':'OOH', // "boy" — pursed
+      'UH':'OOH', // "book" — pursed
+      'UW':'OOH', // "food" — pursed
+      // Consonants — bilabials
+      'B':'MBP', 'P':'MBP', 'M':'MBP',
+      // Labiodentals
+      'F':'FV', 'V':'FV',
+      // Glides/approximants
+      'W':'WQ', 'R':'WQ', 'Y':'WQ',
+      // Dental/alveolar/palatal — all show tongue position
+      'L':'LTH', 'TH':'LTH', 'DH':'LTH',
+      'D':'LTH',  'N':'LTH',  'T':'LTH',
+      'S':'LTH',  'Z':'LTH',  'SH':'LTH',
+      'ZH':'LTH', 'CH':'LTH', 'JH':'LTH',
+      // Velars and glottals — relaxed open
+      'G':'ER', 'K':'ER', 'NG':'ER', 'HH':'AH',
+      // Silence
+      'SIL':'REST', 'SP':'REST',
+    };
+    return table[ph] || 'REST';
   },
 
   // Get dominant mouth shape for a word (use first strong vowel, else first phoneme)
@@ -4024,9 +4937,9 @@ const app = {
       chip.className = 'ms-shape-chip' + (this.mouthLibrary[name] ? ' drawn' : '');
       chip.dataset.shape = name;
       chip.innerHTML = `
-        <svg class="ms-chip-icon" viewBox="0 0 24 20" fill="none">
-          <ellipse cx="12" cy="10" rx="11" ry="7" fill="#f5ede0" stroke="#8b6f47" stroke-width="1"/>
-          <path d="${data.path}" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <svg class="ms-chip-icon" viewBox="0 0 24 20">
+          <ellipse cx="12" cy="10" rx="11" ry="7" fill="#f5ede0" stroke="#8b6f47" stroke-width="0.5"/>
+          <path d="${data.path}" stroke="#c0392b" stroke-width="1" fill="#c0392b" fill-opacity="0.25" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="ms-chip-label">${name}</span>
         <span class="ms-chip-check">${this.mouthLibrary[name] ? '✓' : ''}</span>
@@ -4051,8 +4964,34 @@ const app = {
 
   _initMsCanvas() {
     const dc = document.getElementById('ms-draw-canvas');
+    const rc = document.getElementById('ms-ref-canvas');
     if (!dc || dc._msInited) return;
     dc._msInited = true;
+    // Resize canvas to fill available space
+    const resizeMs = () => {
+      const wrap = document.getElementById('ms-canvas-wrap');
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const w = Math.max(200, Math.floor(rect.width));
+      const h = Math.max(140, Math.floor(rect.height));
+      if (dc.width !== w || dc.height !== h) {
+        // Save existing drawing, resize, restore
+        const existing = dc.toDataURL();
+        dc.width = w; dc.height = h;
+        dc.style.width = w + 'px'; dc.style.height = h + 'px';
+        if (rc) { rc.width = w; rc.height = h; rc.style.width = w+'px'; rc.style.height = h+'px'; }
+        // Restore drawing
+        const img = new Image();
+        img.onload = () => { dc.getContext('2d').drawImage(img, 0, 0, w, h); };
+        img.src = existing;
+        // Re-draw reference
+        this._drawMsReference(this._msCurrentShape);
+      }
+    };
+    setTimeout(resizeMs, 50);
+    const ro = new ResizeObserver(resizeMs);
+    const wrap = document.getElementById('ms-canvas-wrap');
+    if (wrap) ro.observe(wrap);
     const getPos = e => {
       const rect = dc.getBoundingClientRect();
       const src = e.touches ? e.touches[0] : e;
@@ -4128,31 +5067,41 @@ const app = {
     const data = this.MOUTH_SHAPES[shapeName];
     if (!data) return;
 
-    // Scale the SVG path to fill the canvas
     const scaleX = W / 24, scaleY = H / 20;
     ctx.save();
     ctx.scale(scaleX, scaleY);
-    ctx.globalAlpha = 0.18;
-    ctx.strokeStyle = '#c0392b';
-    ctx.lineWidth = 2 / scaleX;
-    ctx.lineCap = 'round';
-    // Draw a large oval outline as reference
-    ctx.beginPath();
-    ctx.ellipse(12, 10, 10, 7, 0, 0, Math.PI*2);
+
+    // Face oval outline — faint guide
+    ctx.globalAlpha = 0.08;
     ctx.strokeStyle = '#8b6f47';
-    ctx.lineWidth = 0.5 / scaleX;
+    ctx.lineWidth = 0.4 / scaleX;
+    ctx.beginPath();
+    ctx.ellipse(12, 10, 11, 8, 0, 0, Math.PI*2);
     ctx.stroke();
-    // Draw the mouth path
-    ctx.strokeStyle = '#c0392b';
-    ctx.lineWidth = 2 / scaleX;
-    ctx.globalAlpha = 0.3;
+
+    // Lip area guide — where lips sit on the face
+    ctx.globalAlpha = 0.07;
+    ctx.fillStyle = '#ffccaa';
+    ctx.beginPath();
+    ctx.ellipse(12, 10.5, 9, 5, 0, 0, Math.PI*2);
+    ctx.fill();
+
+    // The canonical mouth shape — filled semi-transparent + stroked
     const path2d = new Path2D(data.path);
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = '#c0392b';
+    ctx.fill(path2d);
+    ctx.globalAlpha = 0.45;
+    ctx.strokeStyle = '#c0392b';
+    ctx.lineWidth = 1.0 / scaleX;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.stroke(path2d);
     ctx.restore();
 
-    // Draw the shape name as a guide
-    ctx.globalAlpha = 0.12;
-    ctx.font = `bold ${H*0.6}px 'Kalam', cursive`;
+    // Shape name watermark
+    ctx.globalAlpha = 0.10;
+    ctx.font = `bold ${H*0.55}px 'Kalam', cursive`;
     ctx.fillStyle = '#8b6f47';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -4839,14 +5788,67 @@ const app = {
   // ─── PLAYBACK ───
   togglePlay() {
     this.playing = !this.playing;
-    const btn=document.getElementById('btn-play');
-    if(this.playing){ btn.textContent='⏸'; btn.classList.add('playing'); this.playLoop(); }
-    else { btn.textContent='▶'; btn.classList.remove('playing'); clearTimeout(this.playTimer); }
+    const btn = document.getElementById('btn-play');
+    if (this.playing) {
+      btn.textContent = '⏸'; btn.classList.add('playing');
+      this._playStartFrame = this.currentFrame;
+      this._playStartTime  = performance.now();
+      // Resume AudioContext if suspended (browser autoplay policy)
+      if (this.audioCtx && this.audioCtx.state === 'suspended') {
+        this.audioCtx.resume();
+      }
+      // Start audio playback synced to current frame
+      this._startAudioPlayback();
+      this._playRaf = requestAnimationFrame(ts => this._playLoop(ts));
+    } else {
+      btn.textContent = '▶'; btn.classList.remove('playing');
+      if (this._playRaf) { cancelAnimationFrame(this._playRaf); this._playRaf = null; }
+      this._stopAudioPlayback();
+    }
   },
-  playLoop() {
-    if(!this.playing) return;
-    this.gotoFrame((this.currentFrame+1)%this.frames.length);
-    this.playTimer=setTimeout(()=>this.playLoop(), 1000/this.fps);
+
+  _startAudioPlayback() {
+    this._stopAudioPlayback(); // clear any existing source
+    if (!this.audioBuffer || !this.audioCtx) return;
+    try {
+      const source = this.audioCtx.createBufferSource();
+      source.buffer = this.audioBuffer;
+      source.connect(this.audioCtx.destination);
+      // Calculate offset: currentFrame / fps = seconds into audio
+      const offset = Math.max(0, (this.currentFrame / this.fps));
+      const duration = this.audioBuffer.duration;
+      if (offset >= duration) return; // past end of audio
+      source.start(0, offset);
+      this._audioSource = source;
+    } catch(e) {
+      console.warn('Audio playback error:', e);
+    }
+  },
+
+  _stopAudioPlayback() {
+    if (this._audioSource) {
+      try { this._audioSource.stop(); } catch(e) {}
+      this._audioSource = null;
+    }
+  },
+
+  _playLoop(now) {
+    if (!this.playing) return;
+    const elapsed  = (now - this._playStartTime) / 1000; // seconds
+    const targetFrame = Math.floor(this._playStartFrame + elapsed * this.fps);
+    const looped  = targetFrame >= this.frames.length;
+    const frame   = looped ? 0 : targetFrame;
+
+    if (frame !== this.currentFrame) {
+      this.gotoFrame(frame);
+      if (looped) {
+        // Loop: restart from beginning
+        this._playStartFrame = 0;
+        this._playStartTime  = now;
+        this._startAudioPlayback();
+      }
+    }
+    this._playRaf = requestAnimationFrame(ts => this._playLoop(ts));
   },
 
   // ─── PALETTE ───
@@ -5034,6 +6036,7 @@ const app = {
 
   // ─── UNDO / REDO ───
   pushUndo() {
+    if (this._wet.active && !this._wet.committing) this._wetCommit();
     const l=this.layers[this.activeLayer]; if(!l) return;
     // Snapshot from the live buffer (not the frame store, which may lag one stroke)
     const buf = this.layerBuffers[l.id];
@@ -5043,6 +6046,7 @@ const app = {
     this.redoStack=[];
   },
   undo() {
+    if (this._wet.active) this._wetCommit();
     if(!this.undoStack.length) return;
     const s=this.undoStack.pop();
     const cur=this.frames[s.frame][s.lid];
@@ -5053,6 +6057,7 @@ const app = {
     this.toast('Undo');
   },
   redo() {
+    if (this._wet.active) this._wetCommit();
     if(!this.redoStack.length) return;
     const s=this.redoStack.pop();
     const cur=this.frames[s.frame][s.lid];
@@ -5063,13 +6068,225 @@ const app = {
     this.toast('Redo');
   },
 
+  // ─── WET MEDIA (watercolor / wet ink) ───
+  _mediumOK(dept) {
+    const m = this.medium;
+    if (m === 'dry') return true;
+    if (dept === 'paint') return m === 'watercolor' || m === 'water' || m === 'lift';
+    if (dept === 'ink')   return m === 'wetink'     || m === 'water' || m === 'lift';
+    return false;
+  },
+  _wetOn() { return this.tool === 'pencil' && this.medium !== 'dry' && this._mediumOK(this.dept); },
+  _wetSt() { return { size: this.brushSize, opacity: this.brushOpacity, color: this.color, water: this.wetSettings.water }; },
+  _wetSim() {
+    const s = this.wetSettings, m = WetBrush.MEDIA[this.medium];
+    return { flow: s.flow, bleed: s.bleed, dry: s.dry, chroma: m ? m.chroma : 0.18, creep: 0.05, iters: 18 };
+  },
+  _wetScale() { return WetMedia.size[0] / this.W; },
+
+  // Begin (or continue) a wet session on the active layer. Returns false if unsupported.
+  _wetStart(e) {
+    const w = this._wet;
+    if (!WetMedia.ensure(this.W, this.H)) {
+      this.medium = 'dry'; this._wetPanelSync();
+      this.toast('Wet media needs WebGL2 — using the dry brush');
+      return false;
+    }
+    const l = this.layers[this.activeLayer];
+    const now = performance.now();
+    if (w.down && now - w.lt < 80) return true;            // duplicate touch+pointer event
+    if (w.active && (w.layerId !== l.id || w.frame !== this.currentFrame)) this._wetCommit();
+    if (!w.active) {
+      this.pushUndo();                                      // one undo step per wet session
+      WetMedia.reset();
+      const base = new OffscreenCanvas(this.W, this.H);
+      base.getContext('2d').drawImage(this.layerBuffers[l.id], 0, 0);
+      w.active = true; w.base = base; w.layerId = l.id; w.frame = this.currentFrame; w.tPrev = now;
+      w.raf = requestAnimationFrame(t => this._wetLoop(t));
+    }
+    const [x, y] = this.getPos(e);
+    w.down = true; w.lx = x; w.ly = y; w.lt = now; w.lastEvt = now; w.lastMove = now;
+    w.lpr = (e.pointerType === 'pen' && e.pressure > 0) ? Math.min(1, 0.25 + e.pressure * 0.9) : 0.75;
+    WetBrush.carry = 0;
+    this.drawing = true;
+    WetBrush.segment(this.medium, x, y, x, y, w.lpr, this._wetSt(), this._wetScale());
+    return true;
+  },
+  _wetMove(e) {
+    const w = this._wet; if (!w.active) return;
+    const [x, y] = this.getPos(e), now = performance.now();
+    const dist = Math.hypot(x - w.lx, y - w.ly);
+    if (dist < 0.6) return;
+    let pr;
+    if (e.pointerType === 'pen' && e.pressure > 0) pr = Math.min(1, 0.25 + e.pressure * 0.9);
+    else {   // no real pressure: slow = deliberate = heavier
+      const sp = dist / Math.max(1, now - w.lt);
+      const target = Math.max(0.45, Math.min(1.05, 1.15 - sp * 0.45));
+      pr = w.lpr + (target - w.lpr) * 0.25;
+    }
+    w.lpr = pr;
+    WetBrush.segment(this.medium, w.lx, w.ly, x, y, pr, this._wetSt(), this._wetScale());
+    w.lx = x; w.ly = y; w.lt = now; w.lastEvt = now; w.lastMove = now;
+  },
+  _wetPresent(showWet) {
+    const w = this._wet, buf = this.layerBuffers[w.layerId]; if (!buf) return;
+    const s = this.wetSettings;
+    WetMedia.render({ str: 1, gran: s.gran, edge: s.edge, showWet });
+    const ctx = buf.getContext('2d');
+    ctx.clearRect(0, 0, this.W, this.H);
+    ctx.drawImage(w.base, 0, 0);
+    ctx.drawImage(WetMedia.canvas, 0, 0, this.W, this.H);
+    this.composite();
+  },
+  _wetLoop() {
+    const w = this._wet; if (!w.active || w.committing) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, (now - w.tPrev) / 1000) || 1 / 60; w.tPrev = now;
+    if (w.down && now - w.lastMove > 90) WetBrush.dwell(this.medium, w.lx, w.ly, w.lpr, this._wetSt(), this._wetScale());
+    WetMedia.step(dt, this._wetSim());
+    this._wetPresent(true);
+    if (!w.down && now - w.lastEvt > this.wetSettings.dry * 1000 + 500) { this._wetCommit(); return; }
+    w.raf = requestAnimationFrame(t => this._wetLoop(t));
+  },
+  // Dry the paper: bake the simulation into the layer's frame pixels.
+  _wetCommit() {
+    const w = this._wet; if (!w.active || w.committing) return;
+    w.committing = true;
+    cancelAnimationFrame(w.raf);
+    this._wetPresent(false);
+    const buf = this.layerBuffers[w.layerId];
+    if (buf && this.frames[w.frame]) this.frames[w.frame][w.layerId] = buf.getContext('2d').getImageData(0, 0, this.W, this.H);
+    w.active = false; w.down = false; w.base = null; w.committing = false;
+    this.drawing = false;
+    this.updateDopeHighlight(); this.renderDopeCells();
+  },
+
+  setMedium(m) {
+    if (this._wet.active) this._wetCommit();
+    if (m !== 'dry' && !WetMedia.ensure(this.W, this.H)) {
+      this.toast('Wet media needs WebGL2 (not available on this device)'); m = 'dry';
+    }
+    this.medium = m;
+    if (m === 'watercolor' && this.dept !== 'paint') this.setDept('paint');
+    else if (m === 'wetink' && this.dept !== 'ink') this.setDept('ink');
+    else if ((m === 'water' || m === 'lift') && this.dept !== 'paint' && this.dept !== 'ink') this.setDept('paint');
+    this.medium = m;
+    if (m !== 'dry') { this.tool = 'pencil'; this.updateToolUI(); }
+    this._wetPanelSync();
+  },
+  _wetPanelSync() {
+    const chips = document.querySelectorAll('#wet-medium-chips .wp-chip');
+    chips.forEach(c => c.classList.toggle('active', c.dataset.medium === this.medium));
+    const hints = {
+      dry: 'Classic brush: dab-stamp gouache in Paint, variable-width pen in Ink.',
+      watercolor: 'Paint only flows where the paper is wet. Add a second colour while it is wet to bloom and blend — or wait for hard, dark-edged strokes. Dries in a few seconds, then bakes into the frame.',
+      wetink: 'Ink that feathers into wet paper. Blue-ish halos separate from black like real pen ink. Drag Water through it to smear.',
+      water: 'Clean water: wets the paper and pushes existing paint around. Paint in a puddle to bloom.',
+      lift: 'Blots fresh, still-wet paint off the paper. Works on the current wet session (press "Dry now" to lock in).'
+    };
+    const h = document.getElementById('wet-hint'); if (h) h.textContent = hints[this.medium] || '';
+    const s = this.wetSettings;
+    const set = (id, v, txt) => { const el = document.getElementById('wp-' + id); if (el) el.value = v; const t = document.getElementById('wp-' + id + '-v'); if (t) t.textContent = txt; };
+    set('flow', Math.round(s.flow * 100), Math.round(s.flow * 100));
+    set('bleed', Math.round(s.bleed * 100), Math.round(s.bleed * 100));
+    set('dry', s.dry, s.dry + 's');
+    set('gran', Math.round(s.gran * 100), Math.round(s.gran * 100));
+    set('edge', Math.round(s.edge * 100), Math.round(s.edge * 100));
+    set('water', Math.round(s.water * 100), Math.round(s.water * 100));
+    document.getElementById('wet-media-btn')?.classList.toggle('active', this.medium !== 'dry');
+  },
+  bindWetPanel() {
+    const panel = document.getElementById('wet-panel'); if (!panel) return;
+    const btn = document.getElementById('wet-media-btn');
+    btn.addEventListener('click', e => { e.stopPropagation(); panel.classList.toggle('open'); this._wetPanelSync(); });
+    document.getElementById('wet-close').addEventListener('click', () => panel.classList.remove('open'));
+    document.addEventListener('click', e => { if (panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) panel.classList.remove('open'); });
+    panel.querySelectorAll('.wp-chip').forEach(c => c.addEventListener('click', () => this.setMedium(c.dataset.medium)));
+    const bindSlider = (id, key, scale) => {
+      document.getElementById('wp-' + id).addEventListener('input', e => {
+        this.wetSettings[key] = +e.target.value / scale;
+        const t = document.getElementById('wp-' + id + '-v');
+        t.textContent = key === 'dry' ? this.wetSettings.dry + 's' : Math.round(this.wetSettings[key] * 100);
+      });
+    };
+    bindSlider('flow', 'flow', 100); bindSlider('bleed', 'bleed', 100); bindSlider('dry', 'dry', 1);
+    bindSlider('gran', 'gran', 100); bindSlider('edge', 'edge', 100); bindSlider('water', 'water', 100);
+    document.getElementById('wet-dry-now').addEventListener('click', () => {
+      if (this._wet.active) { this._wetCommit(); this.toast('✓ Dried — baked into frame'); } else this.toast('Nothing wet right now');
+    });
+    // background wash
+    const pal = document.getElementById('wash-palette'), pap = document.getElementById('wash-paper'), prev = document.getElementById('wash-pal-preview');
+    Object.keys(WASH_PALETTES).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = k; pal.appendChild(o); });
+    Object.keys(WASH_PAPERS).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = k + ' paper'; pap.appendChild(o); });
+    const drawPrev = () => { prev.innerHTML = WASH_PALETTES[this.washPalette].map(c => `<i style="background:${c}"></i>`).join(''); };
+    pal.value = this.washPalette; pap.value = this.washPaper; drawPrev();
+    pal.addEventListener('change', () => { this.washPalette = pal.value; drawPrev(); });
+    pap.addEventListener('change', () => { this.washPaper = pap.value; });
+    document.getElementById('wash-go').addEventListener('click', () => this.generateWashBG(document.getElementById('wash-all').checked));
+    document.getElementById('wash-paint').addEventListener('click', () => {
+      const i = this.layers.findIndex(l => l.id === 'bg'); if (i < 0) return;
+      this.layers[i].locked = false;
+      this.setMedium('watercolor');
+      this.activeLayer = i; this.renderLayerList();
+      panel.classList.remove('open');
+      this.toast('Painting on BG — pick a colour and go');
+    });
+    this._wetPanelSync();
+  },
+
+  // Generate a watercolor wash straight into the BG layer.
+  generateWashBG(allFrames) {
+    if (this._washBusy) return;
+    if (this._wet.active) this._wetCommit();
+    if (!WetMedia.ensure(this.W, this.H)) { this.toast('Wet media needs WebGL2 (not available on this device)'); return; }
+    const bgId = 'bg', bgBuf = this.layerBuffers[bgId]; if (!bgBuf) return;
+    this._washBusy = true;
+    this.toast('Painting a wash…');
+    WetMedia.reset();
+    const [sw, sh] = WetMedia.size, cols = WASH_PALETTES[this.washPalette], paper = WASH_PAPERS[this.washPaper];
+    const R = Math.random, diag = Math.hypot(sw, sh), big = Math.max(sw, sh);
+    // 1. wet the whole sheet, unevenly
+    WetMedia.splat('wet', sw / 2, sh / 2, sw / 2, sh / 2, diag * 0.9, [0.9, 0, 0, 0]);
+    for (let i = 0; i < 4; i++) WetMedia.splat('wet', R() * sw, R() * sh, R() * sw, R() * sh, big * (0.2 + R() * 0.2), [0.7 + R() * 0.3, 0, 0, 0]);
+    // 2. pigment blooms: big soft drops, each with a little push so they swirl into each other
+    const drops = 8 + Math.floor(R() * 5);
+    for (let i = 0; i < drops; i++) {
+      const c = cols[Math.floor(R() * cols.length)], d = WetBrush.hexDensity(c);
+      const x = R() * sw, y = R() * sh, r = big * (0.08 + R() * 0.17), l = 0.22 + R() * 0.38;
+      WetMedia.splat('ink', x, y, x, y, r, [d[0] * l, d[1] * l, d[2] * l, 0]);
+      const a = R() * 6.283, k = 5 + R() * 7;
+      WetMedia.splat('vel', x, y, x, y, r * 1.4, [Math.cos(a) * k, Math.sin(a) * k, 0, 0]);
+    }
+    // 3. let it flow & settle, a few steps per frame
+    const P = { flow: 0.8, bleed: 0.45, dry: 9, chroma: 0.25, creep: 0.05, iters: 16 };
+    let n = 0; const total = 150;
+    const tick = () => {
+      for (let i = 0; i < 6 && n < total; i++, n++) WetMedia.step(1 / 30, P);
+      if (n < total) { requestAnimationFrame(tick); return; }
+      WetMedia.render({ opaque: true, paper, str: 1, gran: Math.max(0.3, this.wetSettings.gran), edge: this.wetSettings.edge });
+      const ctx = bgBuf.getContext('2d');
+      ctx.clearRect(0, 0, this.W, this.H);
+      ctx.drawImage(WetMedia.canvas, 0, 0, this.W, this.H);
+      const img = ctx.getImageData(0, 0, this.W, this.H);
+      if (allFrames) this.frames.forEach(f => { f[bgId] = img; });
+      else this.frames[this.currentFrame][bgId] = img;
+      this._washBusy = false;
+      this.syncBuffers(); this.composite(); this.renderDopeCells();
+      this.toast('✓ Wash added to BG' + (allFrames ? ' (all frames)' : ''));
+    };
+    requestAnimationFrame(tick);
+  },
+
   // ─── DEPT ───
   setDept(dept) {
-    this.dept=dept;
+    this.dept=dept; document.body.dataset.dept=dept;
     document.querySelectorAll('.dept-btn').forEach(b=>b.classList.toggle('active',b.dataset.dept===dept));
     this.updateDeptUI();
-    const lmap={rough:2,ink:1,paint:0};
-    if(lmap[dept]!==undefined && lmap[dept]<this.layers.length) this.activeLayer=lmap[dept];
+    if(this._wet.active) this._wetCommit();
+    if(!this._mediumOK(dept)) this.medium='dry';
+    // look layers up by id — indices shift whenever layers are inserted
+    const li=this.layers.findIndex(l=>l.id===dept);
+    if(li>=0) this.activeLayer=li;
     if(dept==='paint') {
       this.tool='fill';
       this.pressureSensitive = false;
@@ -5093,6 +6310,7 @@ const app = {
     }
     this.updateToolUI();
     this.renderLayerList();
+    this._wetPanelSync();
     this.toast(dept.charAt(0).toUpperCase()+dept.slice(1)+' dept');
   },
   updateDeptUI() {
@@ -5411,6 +6629,7 @@ const app = {
   },
 
   async exportFormat(fmt) {
+    if (this._wet.active) this._wetCommit();
     const tmp = document.createElement('canvas');
     tmp.width = this.W; tmp.height = this.H;
     const n = this.frames.length;
@@ -5987,6 +7206,7 @@ const app = {
 
   // ─── EVENTS ───
   bindEvents() {
+    this.bindWetPanel();
     const dc=this.canvasDraw;
     dc.addEventListener('pointerdown',e=>this.startDraw(e),{passive:false});
     dc.addEventListener('pointermove',e=>this.doDraw(e),{passive:false});
@@ -6056,6 +7276,16 @@ const app = {
     // Undo/redo/clear
     document.getElementById('btn-undo').addEventListener('click',()=>this.undo());
     document.getElementById('btn-redo').addEventListener('click',()=>this.redo());
+    document.getElementById('btn-hdr-undo').addEventListener('click',()=>this.undo());
+    document.getElementById('btn-hdr-redo').addEventListener('click',()=>this.redo());
+    document.getElementById('btn-hdr-export').addEventListener('click',()=>this.openExportModal());
+    document.getElementById('btn-focus').addEventListener('click',()=>this.toggleFocus());
+    document.getElementById('btn-sheet').addEventListener('click',()=>this.toggleSheet());
+    document.getElementById('btn-back-draw').addEventListener('click',()=>this.toggleSheet(false));
+    let _rt; const _rf=()=>{clearTimeout(_rt);_rt=setTimeout(()=>this._refit(),250);};
+    window.addEventListener('resize',_rf); window.addEventListener('orientationchange',_rf);
+    document.getElementById('btn-onion-quick').addEventListener('click',()=>document.getElementById('onion-toggle').click());
+    document.addEventListener('keydown',e=>{ if(e.key==='Tab' && !/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||''))){ e.preventDefault(); this.toggleFocus(); }});
     document.getElementById('btn-clear').addEventListener('click',()=>{this.pushUndo(); const lctx=this.activeCtx(); if(lctx){lctx.clearRect(0,0,this.W,this.H); this.composite(); this.saveActiveLayer();} this.toast('Frame cleared');});
 
     // Timeline
@@ -6073,7 +7303,7 @@ const app = {
     // Onion skin
     document.getElementById('onion-toggle').addEventListener('click',()=>{
       this.onionEnabled=!this.onionEnabled;
-      document.getElementById('onion-toggle').classList.toggle('on',this.onionEnabled);
+      document.getElementById('onion-toggle').classList.toggle('on',this.onionEnabled);document.getElementById('btn-onion-quick').classList.toggle('on',this.onionEnabled);
       this.loadFrame();
     });
     const mkOnionStepper=(dnId,upId,valId,get,set,min,max)=>{
@@ -6244,7 +7474,7 @@ const app = {
     document.getElementById('sheet-onion-toggle').addEventListener('click', () => {
       app.onionEnabled = !app.onionEnabled;
       document.getElementById('sheet-onion-toggle').classList.toggle('on', app.onionEnabled);
-      document.getElementById('onion-toggle').classList.toggle('on', app.onionEnabled);
+      document.getElementById('onion-toggle').classList.toggle('on', app.onionEnabled);document.getElementById('btn-onion-quick').classList.toggle('on', app.onionEnabled);
       app.loadFrame();
     });
     const mkSS = (dnId, upId, valId, get, set, min, max, suffix='') => {
@@ -6343,7 +7573,7 @@ const app = {
     document.addEventListener('touchmove', e => {
       // Allow scrolling in whitelisted containers
       const scrollable = ['timeline-scroll','right-panel','settings-sheet-body',
-        'expo-scroll','export-modal-inner','ib-body','timeline-header','toolbar'];
+        'expo-scroll','export-modal-inner','ib-body','timeline-header','toolbar','wet-panel'];
       let el = e.target;
       while (el && el !== document.body) {
         if (scrollable.includes(el.id)) return; // let it scroll
