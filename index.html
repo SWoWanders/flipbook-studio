@@ -1668,6 +1668,29 @@ body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml
   #right-panel.open { display:flex; position:fixed; right:0; top:44px; bottom:0; width:270px; z-index:300; box-shadow:-8px 0 24px #0008; }
   #btn-panel-toggle { display:flex !important; }
 }
+
+/* ── INK STUDIO PANEL ── */
+#ink-panel { display:none; position:fixed; left:80px; top:8px; width:282px; max-height:calc(100vh - 16px);
+  overflow-y:auto; background:var(--panel); border:1px solid var(--lamp,#FFB547); border-radius:14px; padding:12px;
+  z-index:416; box-shadow:4px 4px 24px rgba(0,0,0,0.6); touch-action:pan-y; font-family:'Nunito',sans-serif; }
+#ink-panel.open { display:block; }
+#ink-panel .wp-head { font-family:'Nunito',sans-serif; font-weight:800; font-size:15px; color:var(--lamp,#FFB547); }
+#ink-panel .wp-x { color:var(--lamp,#FFB547); }
+#ink-panel .wp-sub { font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; color:var(--lamp,#FFB547); }
+#ink-panel .wp-chips.three { grid-template-columns:1fr 1fr 1fr; }
+#ink-panel .wp-chips.four { grid-template-columns:1fr 1fr; }
+#ink-panel .wp-chip { min-height:40px; font-family:'Nunito',sans-serif; font-weight:700; font-size:12px; }
+#ink-panel .wp-chip.active { border-color:var(--lamp,#FFB547); background:#3A3426; color:var(--lamp,#FFB547); }
+#ink-panel .wp-btn { min-height:42px; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; border-color:var(--border); }
+#ink-panel .wp-btn.primary { border-color:var(--lamp,#FFB547); background:#3A3426; }
+#ink-panel .wp-row { grid-template-columns:84px 1fr 30px; font-size:11px; }
+#ink-panel .wp-row input[type=range] { accent-color:var(--lamp,#FFB547); }
+#ink-panel label.chk { font-size:11px; color:var(--paper); display:flex; gap:6px; align-items:center; margin:5px 0; min-height:28px; }
+#ink-panel .wp-hint { min-height:0; }
+@media (max-width:700px) { #ink-panel { left:70px; width:min(282px, calc(100vw - 80px)); } }
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px) { #ink-panel { left:70px; } }
+#ink-studio-btn { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l5 7-5 11-5-11z'/%3E%3Ccircle cx='12' cy='11' r='1.4'/%3E%3Cpath d='M12 12v9'/%3E%3C/svg%3E"); }
+#ink-studio-btn.active { border-color:var(--lamp,#FFB547) !important; background:#3A3426 !important; }
 </style>
 </head>
 <body data-dept="rough">
@@ -1690,8 +1713,8 @@ body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml
   <hr style="border-color:var(--border);margin:8px 0">
   <button class="sheet-import-btn" id="sheet-btn-export">📤 Export Animation…</button>
   <hr style="border-color:var(--border);margin:8px 0">
-  <button class="sheet-import-btn" id="sheet-btn-trace-frame" style="background:#3a2a1a">✏️ Auto-Trace This Frame</button>
-  <button class="sheet-import-btn" id="sheet-btn-trace-all" style="background:#2a1a10">✏️✏️ Auto-Trace All Frames</button>
+  <button class="sheet-import-btn" id="sheet-btn-trace-frame" style="background:#3a2a1a">✒️ Auto-Ink This Frame</button>
+  <button class="sheet-import-btn" id="sheet-btn-trace-all" style="background:#2a1a10">✒️✒️ Auto-Ink All Frames</button>
 </div>
 
 <div id="drop-overlay">
@@ -1800,6 +1823,7 @@ body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml
     <div class="tool-sep"></div>
     <button class="tool-btn" id="loupe-toggle-btn" data-label="Loupe" title="Pixel loupe — detail view">🔍</button>
     <button class="tool-btn" id="wet-media-btn" data-label="Wet" title="Wet media — watercolor, wet ink, washes">💧</button>
+    <button class="tool-btn" id="ink-studio-btn" data-label="Line" title="Ink Studio — line weight, taper, auto-ink">🖋</button>
     <div class="tool-sep"></div>
     <button id="btn-stopmot" data-label="Camera" title="Stop-motion camera">📷</button>
   </div>
@@ -1848,6 +1872,57 @@ body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml
     <button class="wp-btn" id="wash-paint">🎨 Paint on the BG layer</button>
     <div class="wp-credit">Free &amp; runs on your device — no AI, no accounts. Engine adapted from the MIT-licensed inkwash, WebGL-Fluid-Simulation and Watercolor Playground projects.</div>
   </div>
+
+  <div id="ink-panel">
+    <div class="wp-head"><span>🖋 Ink Studio</span><button class="wp-x" id="ink-close">✕</button></div>
+    <div class="wp-hint" id="ink-hint">Draw lines in the <b>Ink</b> department. They stay editable — thicken, thin or erase whole strokes, and match weight between frames.</div>
+    <div class="wp-chips four" id="ink-mode-chips">
+      <button class="wp-chip active" data-imode="draw">✒ Draw</button>
+      <button class="wp-chip" data-imode="pump">⬆ Pump thicker</button>
+      <button class="wp-chip" data-imode="thin">⬇ Make thinner</button>
+      <button class="wp-chip" data-imode="erase">✂ Erase stroke</button>
+    </div>
+    <div class="wp-sub">Brush feel</div>
+    <div class="wp-chips three" id="ink-preset-chips">
+      <button class="wp-chip" data-preset="contour">Contour</button>
+      <button class="wp-chip" data-preset="detail">Detail</button>
+      <button class="wp-chip" data-preset="hair">Hair</button>
+    </div>
+    <div class="wp-row"><label>Thick↔thin</label><input type="range" id="ip-thin" min="0" max="95"><span class="v" id="ip-thin-v"></span></div>
+    <div class="wp-row"><label>Start taper</label><input type="range" id="ip-ts" min="0" max="60"><span class="v" id="ip-ts-v"></span></div>
+    <div class="wp-row"><label>End taper</label><input type="range" id="ip-te" min="0" max="80"><span class="v" id="ip-te-v"></span></div>
+    <div class="wp-row"><label>Smoothing</label><input type="range" id="ip-stab" min="0" max="10"><span class="v" id="ip-stab-v"></span></div>
+    <div class="wp-row"><label>Brush curve</label><input type="range" id="ip-feel" min="0" max="100"><span class="v" id="ip-feel-v"></span></div>
+    <label class="chk"><input type="checkbox" id="ip-front"> Front edge — thicker in the middle (overlap)</label>
+    <label class="chk"><input type="checkbox" id="ip-chisel"> Flat brush (chisel)</label>
+    <div class="wp-row"><label>Nib angle</label><input type="range" id="ip-nib" min="0" max="180"><span class="v" id="ip-nib-v"></span></div>
+    <div class="wp-sub">This frame</div>
+    <button class="wp-btn" id="ink-match">↔ Match weight to previous frame</button>
+    <button class="wp-btn" id="ink-flat">▦ Flatten lines to pixels</button>
+    <div class="wp-sub">Auto-ink (rotoscope)</div>
+    <div class="wp-hint">Turns your video / background image into weighted ink strokes: outer contours heavy, detail light, thicker on the shadow side and where forms touch the ground.</div>
+    <select class="wp-sel" id="ip-amode">
+      <option value="footage">Video / photo (find edges)</option>
+      <option value="scan">Pencil scan (follow dark lines)</option>
+    </select>
+    <div class="wp-row"><label>Threshold</label><input type="range" id="ip-thr" min="1" max="99"><span class="v" id="ip-thr-v"></span></div>
+    <div class="wp-row"><label>Line weight</label><input type="range" id="ip-wt" min="1" max="5"><span class="v" id="ip-wt-v"></span></div>
+    <div class="wp-row"><label>Weight variety</label><input type="range" id="ip-contrast" min="0" max="100"><span class="v" id="ip-contrast-v"></span></div>
+    <div class="wp-row"><label>Skip lines &lt;</label><input type="range" id="ip-minlen" min="4" max="60"><span class="v" id="ip-minlen-v"></span></div>
+    <div class="wp-row"><label>Tip taper</label><input type="range" id="ip-taper" min="0" max="200"><span class="v" id="ip-taper-v"></span></div>
+    <select class="wp-sel" id="ip-light" title="Where the light comes from — the side turning away gets a heavier line">
+      <option value="225">Light from top-left</option><option value="270">Light from top</option><option value="315">Light from top-right</option>
+      <option value="180">Light from left</option><option value="0">Light from right</option>
+      <option value="135">Light from bottom-left</option><option value="90">Light from bottom</option><option value="45">Light from bottom-right</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="ip-keep"> Keep my hand-inked lines</label>
+    <label class="chk"><input type="checkbox" id="ip-deboil"> Even out weight between frames (less boil)</label>
+    <button class="wp-btn primary" id="ink-run-frame">✒️ Ink this frame</button>
+    <button class="wp-btn primary" id="ink-run-all">✒️✒️ Ink all frames</button>
+    <div class="wp-hint" id="ink-status" style="margin-top:6px"></div>
+    <div class="wp-credit">Free &amp; on-device — no AI, no accounts. Written from the studio-inking notes: StreamLine smoothing, taper &amp; pressure curve (perfect-freehand style), centerline tracing (OpenToonz idea).</div>
+  </div>
+
 
   <!-- PAINT BRUSH COLOUR POPOVER -->
   <div id="paint-color-popover">
@@ -2004,6 +2079,14 @@ body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml
         </div>
       </div>
 
+      <div class="toggle-row">
+        <span>Trace as</span>
+        <select id="trace-style-sel" style="background:var(--bg);border:1px solid var(--border);color:var(--paper);font-family:'JetBrains Mono';font-size:9px;padding:3px 4px;border-radius:3px;">
+          <option value="ink">Weighted ink</option>
+          <option value="pencil">Quick pencil</option>
+        </select>
+      </div>
+
       <div class="toggle-row" style="margin-bottom:8px">
         <span>Pencil colour</span>
         <select id="trace-color-sel" style="background:var(--bg);border:1px solid var(--border);color:var(--paper);font-family:'JetBrains Mono';font-size:9px;padding:3px 4px;border-radius:3px;">
@@ -2014,10 +2097,10 @@ body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml
       </div>
 
       <button class="export-btn" id="btn-trace-frame" style="background:var(--kraft-dark)">
-        ✏️ Trace This Frame
+        ✒️ Auto-Ink This Frame
       </button>
       <button class="export-btn" id="btn-trace-all" style="background:#3a2a1a;border-color:var(--kraft)">
-        ✏️✏️ Trace All Frames
+        ✒️✒️ Auto-Ink All Frames
       </button>
       <div id="trace-status" style="font-size:9px;color:var(--paper-lines);margin-top:4px;text-align:center"></div>
     </div>
@@ -2660,6 +2743,448 @@ const WASH_PAPERS = {
   'Blue-grey': [0.88, 0.90, 0.92]
 };
 
+/* ═══════════ INK STUDIO — vector line-work engine ═══════════
+ * Studio-style inking: strokes are stored as a centerline + per-point pressure/weight,
+ * and re-rendered to a filled outline whenever they change (so weight stays editable).
+ * Also: auto-ink for rotoscoping (edge/dark-line → skeleton → centerline strokes with
+ * thick-to-thin weight from the inker's rules).
+ * All code written for this app from the ideas in the "Ink Line-Work for Animation" notes
+ * (perfect-freehand style taper/thinning, Procreate-style StreamLine, OpenToonz-style
+ * centerline vectorising). No third-party code is copied.
+ */
+const InkStudio = (() => {
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const sm01 = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+
+  /* ───────── stroke model ─────────
+   * stroke = { color, pts:[[x,y,p,w],...], size, thinning, taperS, taperE, curve, front,
+   *            chisel:{on,angle,flat}, abs, auto }
+   *   p = pressure 0..1 (or radius in px when abs)   w = weight multiplier (post-draw edits)
+   */
+  function curveMap(p, amt) { return p + (sm01(p) - p) * amt; }
+
+  function arcLengths(pts) {
+    const d = new Float32Array(pts.length);
+    for (let i = 1; i < pts.length; i++) d[i] = d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    return d;
+  }
+
+  function strokeRadii(st) {
+    const pts = st.pts, n = pts.length, r = new Float32Array(n);
+    const d = arcLengths(pts), L = d[n - 1] || 0.0001;
+    let tS = st.taperS || 0, tE = st.taperE || 0;
+    if (tS + tE > L) { const k = L / (tS + tE); tS *= k; tE *= k; }
+    const front = st.front || 1;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i][2], w = pts[i][3] == null ? 1 : pts[i][3];
+      const base = st.abs ? p : (st.size / 2) * (1 - (st.thinning || 0) * (1 - curveMap(p, st.curve == null ? 0.5 : st.curve)));
+      const a = tS > 0 ? sm01(d[i] / tS) : 1, b = tE > 0 ? sm01((L - d[i]) / tE) : 1;
+      const tp = 0.06 + 0.94 * a * b;
+      let boost = 1;
+      if (front !== 1) { const t = d[i] / L; boost = 1 + (front - 1) * Math.sin(Math.PI * clamp((t - 1 / 3) * 3, 0, 1)); }
+      r[i] = Math.max(0.2, base * tp * w * boost);
+    }
+    return r;
+  }
+
+  function strokeOutline(st) {
+    const P = st.pts, n = P.length;
+    const r = strokeRadii(st);
+    if (n === 1) {
+      const out = [], c = P[0];
+      for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; out.push([c[0] + Math.cos(a) * r[0], c[1] + Math.sin(a) * r[0]]); }
+      return out;
+    }
+    const tx = new Float32Array(n), ty = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)];
+      let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1;
+      tx[i] = dx / l; ty[i] = dy / l;
+    }
+    const ch = st.chisel && st.chisel.on ? st.chisel : null;
+    const left = [], right = [];
+    for (let i = 0; i < n; i++) {
+      let rr = r[i];
+      if (ch) { const th = Math.atan2(ty[i], tx[i]); rr *= ch.flat + (1 - ch.flat) * Math.abs(Math.sin(th - ch.angle)); rr = Math.max(0.2, rr); }
+      const nx = -ty[i], ny = tx[i];
+      left.push([P[i][0] + nx * rr, P[i][1] + ny * rr]);
+      right.push([P[i][0] - nx * rr, P[i][1] - ny * rr]);
+    }
+    const poly = [];
+    for (let i = 0; i < n; i++) poly.push(left[i]);
+    // end cap
+    const e = n - 1, thE = Math.atan2(ty[e], tx[e]) + Math.PI / 2, rE = Math.hypot(left[e][0] - P[e][0], left[e][1] - P[e][1]);
+    for (let k = 1; k < 6; k++) { const a = thE - Math.PI * k / 6; poly.push([P[e][0] + Math.cos(a) * rE, P[e][1] + Math.sin(a) * rE]); }
+    for (let i = n - 1; i >= 0; i--) poly.push(right[i]);
+    const th0 = Math.atan2(ty[0], tx[0]) + Math.PI / 2, r0 = Math.hypot(left[0][0] - P[0][0], left[0][1] - P[0][1]);
+    for (let k = 1; k < 6; k++) { const a = th0 + Math.PI - Math.PI * k / 6; poly.push([P[0][0] + Math.cos(a) * r0, P[0][1] + Math.sin(a) * r0]); }
+    return poly;
+  }
+
+  function polyPath(pts) {
+    if (!pts || pts.length < 3) return '';
+    const n = pts.length;
+    let d = 'M' + ((pts[0][0] + pts[n - 1][0]) / 2).toFixed(2) + ',' + ((pts[0][1] + pts[n - 1][1]) / 2).toFixed(2);
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      d += ' Q' + a[0].toFixed(2) + ',' + a[1].toFixed(2) + ' ' + ((a[0] + b[0]) / 2).toFixed(2) + ',' + ((b[1] + a[1]) / 2).toFixed(2);
+    }
+    return d + 'Z';
+  }
+
+  function drawStroke(ctx, st) {
+    const o = strokeOutline(st); if (!o.length) return;
+    ctx.fillStyle = st.color || '#111';
+    ctx.fill(new Path2D(polyPath(o)));
+  }
+
+  /* ───────── live capture → stroke ─────────
+   * raw = [[x,y,pressure|null,timeMs],...]. Streamline (lazy tip), simulated pressure from speed
+   * (mouse/finger), low-pass filtered, resampled evenly so width changes are smooth. */
+  function buildStroke(raw, style, final) {
+    const k = 1 - clamp(style.streamline, 0, 0.95) * 0.9;
+    const tip = [raw[0][0], raw[0][1]];
+    const sm = [[tip[0], tip[1], 0]];
+    let pS = 0.55;
+    const pr = [];
+    const real = raw.some(q => q[2] != null);
+    for (let i = 0; i < raw.length; i++) {
+      tip[0] += (raw[i][0] - tip[0]) * k; tip[1] += (raw[i][1] - tip[1]) * k;
+      let p;
+      if (real && raw[i][2] != null) p = raw[i][2];
+      else {
+        const a = raw[Math.max(0, i - 1)], dt = Math.max(1, raw[i][3] - a[3]);
+        const v = Math.hypot(raw[i][0] - a[0], raw[i][1] - a[1]) / dt;
+        p = clamp(1 - v / 2.2, 0.15, 1);
+      }
+      pS += (p - pS) * 0.35; pr.push(pS);
+      sm[i] = [tip[0], tip[1]];
+    }
+    if (final) { // let the lazy tip catch up with the last real position
+      const last = raw[raw.length - 1];
+      for (let s = 0; s < 8; s++) { tip[0] += (last[0] - tip[0]) * Math.max(k, 0.5); tip[1] += (last[1] - tip[1]) * Math.max(k, 0.5); sm.push([tip[0], tip[1]]); pr.push(pS); }
+    }
+    // resample at even spacing
+    const sp = style.spacing || 1.6, out = [];
+    let acc = 0; out.push([sm[0][0], sm[0][1], pr[0], 1]);
+    let prev = sm[0], prevP = pr[0], carry = 0;
+    for (let i = 1; i < sm.length; i++) {
+      const cur = sm[i], dx = cur[0] - prev[0], dy = cur[1] - prev[1], seg = Math.hypot(dx, dy);
+      if (seg === 0) continue;
+      let t = sp - carry;
+      while (t <= seg) {
+        const f = t / seg;
+        out.push([prev[0] + dx * f, prev[1] + dy * f, prevP + (pr[i] - prevP) * f, 1]);
+        t += sp;
+      }
+      carry = seg - (t - sp);
+      prev = cur; prevP = pr[i];
+    }
+    if (out.length === 1 || Math.hypot(out[out.length - 1][0] - prev[0], out[out.length - 1][1] - prev[1]) > sp * 0.4) out.push([prev[0], prev[1], prevP, 1]);
+    // 1 smoothing pass (keep ends)
+    if (out.length > 4) {
+      const c = out.map(q => q.slice());
+      for (let i = 1; i < out.length - 1; i++) { c[i][0] = (out[i - 1][0] + 2 * out[i][0] + out[i + 1][0]) / 4; c[i][1] = (out[i - 1][1] + 2 * out[i][1] + out[i + 1][1]) / 4; }
+      for (let i = 0; i < out.length; i++) { out[i][0] = c[i][0]; out[i][1] = c[i][1]; }
+    }
+    return {
+      color: style.color, pts: out, size: style.size, thinning: style.thinning, taperS: style.taperS, taperE: style.taperE,
+      curve: style.curve, front: style.front || 1, chisel: style.chisel, abs: false, auto: false
+    };
+  }
+
+  /* ───────── post-draw editing ───────── */
+  function cloneStroke(st) { return Object.assign({}, st, { pts: st.pts.map(q => q.slice()) }); }
+
+  function meanRadius(strokes) {
+    let s = 0, c = 0;
+    for (const st of strokes) { const r = strokeRadii(st); for (let i = 0; i < r.length; i++) { s += r[i]; c++; } }
+    return c ? s / c : 0;
+  }
+
+  // distance from a point to a stroke's centerline (px) and the stroke radius there
+  function hit(st, x, y) {
+    let best = 1e9, br = 0; const r = strokeRadii(st), P = st.pts;
+    for (let i = 0; i < P.length; i++) { const d = Math.hypot(P[i][0] - x, P[i][1] - y); if (d < best) { best = d; br = r[i]; } }
+    return { d: best, r: br };
+  }
+
+  /* ───────── auto-ink: raster → weighted centerline strokes ───────── */
+  function luma(data, n) { const L = new Float32Array(n); for (let i = 0, o = 0; i < n; i++, o += 4) L[i] = 0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2]; return L; }
+
+  function boxBlur(a, W, H, r) { // separable running sum
+    const t = new Float32Array(a.length), o = new Float32Array(a.length), w = 2 * r + 1;
+    for (let y = 0; y < H; y++) {
+      let s = 0; const row = y * W;
+      for (let x = -r; x <= r; x++) s += a[row + clamp(x, 0, W - 1)];
+      for (let x = 0; x < W; x++) { t[row + x] = s / w; s += a[row + clamp(x + r + 1, 0, W - 1)] - a[row + clamp(x - r, 0, W - 1)]; }
+    }
+    for (let x = 0; x < W; x++) {
+      let s = 0;
+      for (let y = -r; y <= r; y++) s += t[clamp(y, 0, H - 1) * W + x];
+      for (let y = 0; y < H; y++) { o[y * W + x] = s / w; s += t[clamp(y + r + 1, 0, H - 1) * W + x] - t[clamp(y - r, 0, H - 1) * W + x]; }
+    }
+    return o;
+  }
+
+  function sobel(L, W, H) {
+    const mag = new Float32Array(W * H), gx = new Float32Array(W * H), gy = new Float32Array(W * H);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      const a = L[i - W - 1], b = L[i - W], c = L[i - W + 1], d = L[i - 1], f = L[i + 1], g = L[i + W - 1], h = L[i + W], k = L[i + W + 1];
+      const sx = (c + 2 * f + k) - (a + 2 * d + g), sy = (g + 2 * h + k) - (a + 2 * b + c);
+      gx[i] = sx; gy[i] = sy; mag[i] = Math.sqrt(sx * sx + sy * sy);
+    }
+    return { mag, gx, gy };
+  }
+
+  function percentile(arr, q) {
+    const s = []; for (let i = 0; i < arr.length; i += 5) s.push(arr[i]);
+    s.sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(q * s.length))] || 1;
+  }
+
+  function removeSmall(mask, W, H, minPx) {
+    const seen = new Uint8Array(mask.length), stack = new Int32Array(mask.length);
+    for (let s = 0; s < mask.length; s++) {
+      if (!mask[s] || seen[s]) continue;
+      let sp = 0, cnt = 0; stack[sp++] = s; seen[s] = 1; const comp = [];
+      while (sp) {
+        const p = stack[--sp]; comp.push(p); cnt++;
+        const x = p % W, y = (p / W) | 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue; const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          const q = ny * W + nx; if (mask[q] && !seen[q]) { seen[q] = 1; stack[sp++] = q; }
+        }
+      }
+      if (cnt < minPx) for (const p of comp) mask[p] = 0;
+    }
+  }
+
+  // Zhang–Suen thinning
+  function skeletonize(mask, W, H) {
+    const m = new Uint8Array(mask); const del = new Int32Array(W * H);
+    let changed = true, guard = 0;
+    while (changed && guard++ < 80) {
+      changed = false;
+      for (let step = 0; step < 2; step++) {
+        let nd = 0;
+        for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+          const i = y * W + x; if (!m[i]) continue;
+          const p2 = m[i - W], p3 = m[i - W + 1], p4 = m[i + 1], p5 = m[i + W + 1], p6 = m[i + W], p7 = m[i + W - 1], p8 = m[i - 1], p9 = m[i - W - 1];
+          const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9; if (B < 2 || B > 6) continue;
+          const A = (!p2 && p3) + (!p3 && p4) + (!p4 && p5) + (!p5 && p6) + (!p6 && p7) + (!p7 && p8) + (!p8 && p9) + (!p9 && p2);
+          if (A !== 1) continue;
+          if (step === 0) { if (p2 * p4 * p6 || p4 * p6 * p8) continue; } else { if (p2 * p4 * p8 || p2 * p6 * p8) continue; }
+          del[nd++] = i;
+        }
+        for (let k = 0; k < nd; k++) m[del[k]] = 0;
+        if (nd) changed = true;
+      }
+    }
+    return m;
+  }
+
+  function distanceTransform(mask, W, H) { // chamfer 3-4, returns px
+    const INF = 1e6, d = new Float32Array(W * H);
+    for (let i = 0; i < d.length; i++) d[i] = mask[i] ? INF : 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x; if (!d[i]) continue; let v = d[i];
+      if (x > 0) v = Math.min(v, d[i - 1] + 3); if (y > 0) { v = Math.min(v, d[i - W] + 3); if (x > 0) v = Math.min(v, d[i - W - 1] + 4); if (x < W - 1) v = Math.min(v, d[i - W + 1] + 4); }
+      d[i] = v;
+    }
+    for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+      const i = y * W + x; if (!d[i]) continue; let v = d[i];
+      if (x < W - 1) v = Math.min(v, d[i + 1] + 3); if (y < H - 1) { v = Math.min(v, d[i + W] + 3); if (x < W - 1) v = Math.min(v, d[i + W + 1] + 4); if (x > 0) v = Math.min(v, d[i + W - 1] + 4); }
+      d[i] = v;
+    }
+    for (let i = 0; i < d.length; i++) d[i] /= 3;
+    return d;
+  }
+
+  const N8 = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+  function crossing(sk, W, i) {
+    const x = i % W; const v = [];
+    for (let k = 0; k < 8; k++) { const q = i + N8[k][1] * W + N8[k][0]; v.push(sk[q] ? 1 : 0); }
+    let a = 0; for (let k = 0; k < 8; k++) if (!v[k] && v[(k + 1) % 8]) a++;
+    return a;
+  }
+
+  function tracePaths(sk, W, H) {
+    const vis = new Uint8Array(W * H), node = new Uint8Array(W * H), chains = [], ntype = new Uint8Array(W * H);
+    const px = []; for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (sk[i]) { px.push(i); const a = crossing(sk, W, i); if (a !== 2) { node[i] = 1; ntype[i] = a >= 3 ? 2 : 1; } } }
+    const nbrs = i => { const o = []; for (let k = 0; k < 8; k++) { const q = i + N8[k][1] * W + N8[k][0]; if (sk[q]) o.push([q, k]); } return o; };
+    function walk(start, first) {
+      const ch = [start]; let prev = start, cur = first;
+      while (true) {
+        ch.push(cur);
+        if (node[cur]) break;
+        vis[cur] = 1;
+        let cand = nbrs(cur).filter(([q]) => q !== prev && !vis[q] && !(q === start && ch.length < 3));
+        if (!cand.length) break;
+        // prefer straight-ahead, then 4-connected
+        const dx = (cur % W) - (prev % W), dy = ((cur / W) | 0) - ((prev / W) | 0);
+        cand.sort((A, B) => {
+          const score = ([q]) => { const ex = (q % W) - (cur % W), ey = ((q / W) | 0) - ((cur / W) | 0); return -(ex * dx + ey * dy) + (ex && ey ? 0.3 : 0); };
+          return score(A) - score(B);
+        });
+        prev = cur; cur = cand[0][0];
+      }
+      return ch;
+    }
+    for (const i of px) {
+      if (!node[i]) continue;
+      for (const [q] of nbrs(i)) { if (vis[q] && !node[q]) continue; if (node[q]) { /* adjacent nodes: skip tiny link */ continue; } const ch = walk(i, q); ch.sJ = ntype[i] === 2; ch.eJ = node[ch[ch.length - 1]] && ntype[ch[ch.length - 1]] === 2; chains.push(ch); }
+    }
+    for (const i of px) { // closed loops with no nodes
+      if (vis[i] || node[i]) continue;
+      const nb = nbrs(i); if (!nb.length) continue;
+      vis[i] = 1; const ch = walk(i, nb[0][0]); ch.sJ = ch.eJ = true; chains.push(ch);
+    }
+    return chains.map(ch => { const o = ch.map(i => [i % W, (i / W) | 0]); o.sJ = ch.sJ; o.eJ = ch.eJ; return o; });
+  }
+
+  function smoothChain(pts, passes) {
+    let a = pts.map(q => q.slice());
+    for (let p = 0; p < passes; p++) {
+      const b = a.map(q => q.slice());
+      for (let i = 1; i < a.length - 1; i++) { b[i][0] = (a[i - 1][0] + 2 * a[i][0] + a[i + 1][0]) / 4; b[i][1] = (a[i - 1][1] + 2 * a[i][1] + a[i + 1][1]) / 4; }
+      a = b;
+    }
+    return a;
+  }
+
+  function resamplePoly(pts, sp) {
+    const out = [pts[0].slice()]; let carry = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], seg = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!seg) continue;
+      let t = sp - carry;
+      while (t <= seg) { const f = t / seg; out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); t += sp; }
+      carry = seg - (t - sp);
+    }
+    const l = pts[pts.length - 1], e = out[out.length - 1];
+    if (Math.hypot(l[0] - e[0], l[1] - e[1]) > sp * 0.3) out.push(l.slice());
+    return out;
+  }
+
+  function bilin(arr, W, H, x, y) {
+    x = clamp(x, 0, W - 1.001); y = clamp(y, 0, H - 1.001);
+    const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, i = y0 * W + x0;
+    return arr[i] * (1 - fx) * (1 - fy) + arr[i + 1] * fx * (1 - fy) + arr[i + W] * (1 - fx) * fy + arr[i + W + 1] * fx * fy;
+  }
+
+  /* referenceFor(): per-frame edge-strength reference (99th percentile of gradient magnitude).
+   * Used so line weights do not "boil" when a frame's overall contrast changes. */
+  function referenceFor(data, W, H) {
+    const L = boxBlur(luma(data, W * H), W, H, 1);
+    return percentile(sobel(L, W, H).mag, 0.99);
+  }
+
+  /* autoInk(): data=RGBA Uint8ClampedArray (page already white-backed), opts:
+   *  mode 'footage'|'scan', threshold 1..99, weight 1..5, ref (edge reference), contrast 0..1,
+   *  light (radians, direction the light comes FROM, screen coords), minLen px, taper 0..1, color
+   * returns strokes[] (abs radii) */
+  function autoInk(data, W, H, o) {
+    const sc = W / 640, n = W * H;
+    let L = luma(data, n); const Lb = boxBlur(L, W, H, 1);
+    const mask = new Uint8Array(n);
+    let mag = null, gx = null, gy = null, ref = 1, dt = null;
+    const wmul = [0, 1, 1.35, 1.75, 2.2, 2.7][clamp(Math.round(o.weight || 1), 1, 5)];
+    if (o.mode === 'scan') {
+      const bg = boxBlur(Lb, W, H, Math.max(8, Math.round(12 * sc)));
+      const thr = 8 + (o.threshold || 30) * 0.9;
+      for (let i = 0; i < n; i++) mask[i] = (bg[i] - Lb[i]) > thr ? 1 : 0;
+    } else {
+      const s = sobel(Lb, W, H); mag = s.mag; gx = s.gx; gy = s.gy;
+      ref = o.ref || percentile(mag, 0.99);
+      const thr = Math.max(28, (o.threshold || 30) / 100 * ref * 1.1);
+      for (let i = 0; i < n; i++) mask[i] = mag[i] >= thr ? 1 : 0;
+    }
+    removeSmall(mask, W, H, Math.max(6, Math.round((o.minLen || 10) * 0.8)));
+    if (o.mode === 'scan') dt = distanceTransform(mask, W, H);
+    const sk = skeletonize(mask, W, H);
+    let chains = tracePaths(sk, W, H);
+    const minLen = (o.minLen || 10);
+    chains = chains.filter(c => c.length >= minLen);
+    // smooth + resample
+    const polys = []; chains.forEach(c => { const q = resamplePoly(smoothChain(c, 3), 2.0 * Math.max(1, sc * 0.8)); if (q.length >= 3) { q.sJ = c.sJ; q.eJ = c.eJ; polys.push(q); } });
+    const lens = polys.map(p => { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return l; });
+    let groundY = 0; polys.forEach((p, k) => { if (lens[k] > 30 * sc) for (const q of p) if (q[1] > groundY) groundY = q[1]; });
+    const LA = o.light == null ? Math.PI * 1.25 : o.light, lx = Math.cos(LA), ly = Math.sin(LA); // unit vector pointing toward the light (screen coords, y down)
+    const contrast = o.contrast == null ? 0.6 : o.contrast;
+    const Rthin = 0.9 * sc, Rthick = 3.6 * sc;
+    const strokes = [];
+    polys.forEach((p, k) => {
+      const len = lens[k], nP = p.length; let rad = new Float32Array(nP);
+      const lenN = clamp(len / (0.35 * Math.min(W, H)), 0, 1);
+      for (let i = 0; i < nP; i++) {
+        const x = p[i][0], y = p[i][1], t = i / (nP - 1);
+        if (o.mode === 'scan') {
+          rad[i] = clamp(bilin(dt, W, H, x, y) * 0.95, 0.6 * sc, 8 * sc) * wmul;
+        } else {
+          const strength = clamp(bilin(mag, W, H, x, y) / (ref * 1.2), 0, 1);
+          const imp = clamp(0.55 * lenN + 0.45 * strength, 0, 1);
+          let r = Rthin + (Rthick - Rthin) * imp;
+          // shadow side (dark side facing away from the light)
+          const gX = bilin(gx, W, H, x, y), gY = bilin(gy, W, H, x, y), gl = Math.hypot(gX, gY) || 1;
+          const shade = clamp((gX / gl) * lx + (gY / gl) * ly, 0, 1);
+          // ground contact: low on the page and running horizontally
+          const a = p[Math.max(0, i - 2)], b = p[Math.min(nP - 1, i + 2)];
+          const tl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, horiz = clamp(1 - Math.abs((b[1] - a[1]) / tl) * 2.2, 0, 1);
+          const contact = groundY ? sm01((y - (groundY - 0.09 * H)) / (0.09 * H)) * horiz : 0;
+          r *= (1 + 0.5 * shade * contrast) * (1 + 0.7 * contact * contrast);
+          // swell in the middle of long curves, thinner when it's the contour/detail difference
+          const swell = 0.55 + 0.45 * Math.pow(Math.sin(Math.PI * t), 0.7);
+          r = Rthin * 0.8 + (r - Rthin * 0.8) * (1 - contrast * 0.35 + contrast * 0.35 * swell) * 1;
+          rad[i] = r * wmul;
+        }
+      }
+      for (let pass = 0; pass < 3; pass++) { const b = rad.slice(); for (let i = 1; i < nP - 1; i++) b[i] = (rad[i - 1] + 2 * rad[i] + rad[i + 1]) / 4; rad = b; }
+      const tl = Math.min(len * 0.35, 14 * sc * (o.taper == null ? 1 : o.taper));
+      strokes.push({
+        color: o.color || '#111', pts: p.map((q, i) => [q[0], q[1], rad[i], 1]),
+        size: 0, thinning: 0, taperS: p.sJ ? 0 : tl, taperE: p.eJ ? 0 : tl, curve: 0, front: 1, chisel: null, abs: true, auto: true
+      });
+    });
+    return strokes;
+  }
+
+  /* anti-boil: pull each auto stroke's average weight toward the average of its matching
+   * neighbours in adjacent frames (matched by centroid + length). frames: array of stroke arrays. */
+  function deBoil(frames, reach) {
+    reach = reach || 2;
+    const info = frames.map(sts => (sts || []).map(st => {
+      let cx = 0, cy = 0; for (const q of st.pts) { cx += q[0]; cy += q[1]; }
+      const r = strokeRadii(st); let m = 0; for (let i = 0; i < r.length; i++) m += r[i];
+      const d = arcLengths(st.pts);
+      return { cx: cx / st.pts.length, cy: cy / st.pts.length, len: d[d.length - 1], mean: m / r.length };
+    }));
+    const out = frames.map(sts => (sts || []).slice());
+    for (let f = 0; f < frames.length; f++) {
+      (frames[f] || []).forEach((st, k) => {
+        if (!st.auto) return;
+        const me = info[f][k]; let sum = me.mean, cnt = 1;
+        for (let g = Math.max(0, f - reach); g <= Math.min(frames.length - 1, f + reach); g++) {
+          if (g === f) continue;
+          let bestD = 1e9, bm = null;
+          info[g].forEach(o => { const d = Math.hypot(o.cx - me.cx, o.cy - me.cy); if (d < bestD && Math.abs(o.len - me.len) < 0.4 * me.len + 6) { bestD = d; bm = o; } });
+          if (bm && bestD < 10 + 0.15 * me.len) { sum += bm.mean; cnt++; }
+        }
+        if (cnt > 1) {
+          const k2 = clamp((sum / cnt) / me.mean, 0.7, 1.4);
+          if (Math.abs(k2 - 1) > 0.01) { const c = cloneStroke(st); c.pts.forEach(q => { q[3] *= k2; }); out[f][k] = c; }
+        }
+      });
+    }
+    return out;
+  }
+
+  return { strokeRadii, strokeOutline, polyPath, drawStroke, buildStroke, cloneStroke, meanRadius, hit, autoInk, referenceFor, deBoil, curveMap };
+})();
+if (typeof window !== 'undefined') window.InkStudio = InkStudio;
+if (typeof module !== 'undefined') module.exports = InkStudio;
+
+
 const PENCIL_COLORS = {
   blue:  '#6ab0d4',
   red:   '#d45a5a',
@@ -2920,6 +3445,7 @@ const app = {
     this.frames = [];
     for (let i = 0; i < count; i++) { const f={}; this.layers.forEach(l=>{f[l.id]=null;}); this.frames.push(f); }
     this.rotoFrames = new Array(count).fill(null);
+    this.inkVec = []; this.inkBase = [];
     this.currentFrame = 0;
   },
 
@@ -3309,7 +3835,16 @@ const app = {
     if (!l || l.locked) return;
     const buf = this.layerBuffers[l.id];
     if (!buf) return;
-    this.frames[this.currentFrame][l.id] = buf.getContext('2d').getImageData(0, 0, this.W, this.H);
+    const _newImg = buf.getContext('2d').getImageData(0, 0, this.W, this.H);
+    if (l.id === 'ink' && (this.inkVec[this.currentFrame]||[]).length) {
+      const old = this.frames[this.currentFrame].ink;
+      let same = !!old;
+      if (same) { const a = new Uint32Array(old.data.buffer), b = new Uint32Array(_newImg.data.buffer); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { same = false; break; } }
+      if (same) return;
+      // a pixel tool changed the ink layer → the vector strokes become pixels
+      this.inkVec[this.currentFrame] = []; this.inkBase[this.currentFrame] = undefined;
+    }
+    this.frames[this.currentFrame][l.id] = _newImg;
     this.updateDopeHighlight();
     this.renderDopeCells();
   },
@@ -3351,6 +3886,7 @@ const app = {
     const f = this.makeEmptyFrame();
     this.frames.splice(this.currentFrame+1, 0, f);
     this.rotoFrames.splice(this.currentFrame+1, 0, null);
+    this._inkInsert(this.currentFrame+1, [], undefined);
     this.smFrames.splice(this.currentFrame+1, 0, null);
     this.renderTimeline();
     this.gotoFrame(this.currentFrame+1);
@@ -3364,6 +3900,7 @@ const app = {
     this.layers.forEach(l => { f[l.id] = src[l.id] ? new ImageData(new Uint8ClampedArray(src[l.id].data), src[l.id].width, src[l.id].height) : null; });
     this.frames.splice(this.currentFrame+1,0,f);
     this.rotoFrames.splice(this.currentFrame+1,0, this.rotoFrames[this.currentFrame]||null);
+    this._inkInsert(this.currentFrame+1, (this.inkVec[this.currentFrame]||[]).map(st=>InkStudio.cloneStroke(st)), this.inkBase[this.currentFrame]);
     this.smFrames.splice(this.currentFrame+1,0, this.smFrames[this.currentFrame]||null);
     this.renderTimeline();
     this.gotoFrame(this.currentFrame+1);
@@ -3375,6 +3912,7 @@ const app = {
     if (this.frames.length<=1) { this.toast('Cannot delete last frame'); return; }
     this.frames.splice(this.currentFrame,1);
     this.rotoFrames.splice(this.currentFrame,1);
+    this._inkRemove(this.currentFrame);
     this.smFrames.splice(this.currentFrame,1);
     this.renderTimeline();
     this.gotoFrame(Math.min(this.currentFrame, this.frames.length-1));
@@ -3564,6 +4102,7 @@ const app = {
     if (this.tool === 'fill') { const [x,y]=this.getPos(e); this.floodFill(Math.round(x),Math.round(y)); return; }
     const ctx = this.activeCtx(); if (!ctx) return;
     if (this._wetOn() && this._wetStart(e)) return;
+    if (this._inkOn() && this._inkStart(e)) return;
 
     this.drawing = true;
     this.pushUndo();
@@ -3598,6 +4137,7 @@ const app = {
     if (e.touches && e.touches.length >= 2) { if (!this._selPinchActive) this._doPinch(e); return; }
     if (!this.drawing) return;
     if (this._wet.down) { this._wetMove(e); return; }
+    if (this._ink.down) { this._inkMove(e); return; }
 
     const [rx, ry] = this.getPos(e);
     const pressure = e.pressure > 0 ? e.pressure : 0.5;
@@ -3706,6 +4246,7 @@ const app = {
     this.drawing = false;
     this._pinchStartDist = null;
     if (this._wet.down) { this._wet.down = false; this._wet.lastEvt = performance.now(); return; }
+    if (this._ink.down) { this._inkEnd(e); return; }
 
     if (this._usePFH()) {
       // Final render: commit the complete PFH stroke to the layer buffer
@@ -6049,6 +6590,7 @@ const app = {
     if (this._wet.active) this._wetCommit();
     if(!this.undoStack.length) return;
     const s=this.undoStack.pop();
+    if (s.vec) { this._inkSwap(s, this.redoStack); this.toast('Undo'); return; }
     const cur=this.frames[s.frame][s.lid];
     this.redoStack.push({...s,data:cur ? new ImageData(new Uint8ClampedArray(cur.data),cur.width,cur.height) : null});
     this.frames[s.frame][s.lid]=s.data;
@@ -6060,12 +6602,292 @@ const app = {
     if (this._wet.active) this._wetCommit();
     if(!this.redoStack.length) return;
     const s=this.redoStack.pop();
+    if (s.vec) { this._inkSwap(s, this.undoStack); this.toast('Redo'); return; }
     const cur=this.frames[s.frame][s.lid];
     this.undoStack.push({...s,data:cur ? new ImageData(new Uint8ClampedArray(cur.data),cur.width,cur.height) : null});
     this.frames[s.frame][s.lid]=s.data;
     if(s.frame===this.currentFrame) { this.syncBuffers(); this.composite(); this.drawOnionSkin(); this.drawRotoFrame(); }
     this.renderDopeCells();
     this.toast('Redo');
+  },
+
+
+  // ═══════════ INK STUDIO (vector line-work) ═══════════
+  inkVec: [], inkBase: [],
+  inkStyle: { thinning:0.65, taperS:8, taperE:18, curve:0.5, front:false, chisel:false, nib:35, flat:0.28 },
+  inkAuto: { mode:'footage', contrast:0.6, light:225, minLen:10, taper:1, keep:true, deboil:true },
+  traceStyle: 'ink',
+  _ink: { down:false, mode:'draw', kind:null, raw:null, snap:null, edited:false, owned:null, last:null, cur:null, nibAuto:null },
+
+  _inkVecs(f) { return this.inkVec[f] || []; },
+  _inkOn() {
+    const l = this.layers[this.activeLayer];
+    if (!l || l.id !== 'ink' || this.dept !== 'ink') return false;
+    if (this._wetOn() || this.tool === 'fill') return false;
+    if (this._ink.mode !== 'draw') return true;
+    if (this.tool === 'eraser') return this._inkVecs(this.currentFrame).length > 0;
+    return this.tool === 'pencil';
+  },
+  _inkStyleNow() {
+    const s = this.inkStyle;
+    return { color:this.color, size:this.brushSize*2, thinning:this.pressureSensitive ? s.thinning : 0,
+      taperS:s.taperS, taperE:s.taperE, curve:s.curve, front:s.front ? 1.3 : 1,
+      chisel: s.chisel ? { on:true, angle:s.nib*Math.PI/180, flat:s.flat } : null,
+      streamline:this.stabilize/12.5, spacing:1.6 };
+  },
+  _inkBaseFrom(img) {
+    if (!img) return null;
+    const d = img.data; let any = false;
+    for (let i = 3; i < d.length; i += 4) if (d[i]) { any = true; break; }
+    return any ? new ImageData(new Uint8ClampedArray(d), img.width, img.height) : null;
+  },
+  _inkInsert(idx, strokes, base) {
+    while (this.inkVec.length < idx) { this.inkVec.push([]); this.inkBase.push(undefined); }
+    this.inkVec.splice(idx, 0, strokes); this.inkBase.splice(idx, 0, base);
+  },
+  _inkRemove(idx) { if (idx < this.inkVec.length) { this.inkVec.splice(idx, 1); this.inkBase.splice(idx, 1); } },
+  _inkRender(f) {
+    if (!this.frames[f]) return;
+    if (!this._inkCv || this._inkCv.width !== this.W || this._inkCv.height !== this.H) this._inkCv = new OffscreenCanvas(this.W, this.H);
+    const ctx = this._inkCv.getContext('2d');
+    ctx.clearRect(0, 0, this.W, this.H);
+    const base = this.inkBase[f]; if (base) ctx.putImageData(base, 0, 0);
+    for (const st of this._inkVecs(f)) InkStudio.drawStroke(ctx, st);
+    this.frames[f].ink = ctx.getImageData(0, 0, this.W, this.H);
+    if (f === this.currentFrame) {
+      const buf = this.layerBuffers.ink;
+      if (buf) { const b = buf.getContext('2d'); b.clearRect(0, 0, this.W, this.H); b.putImageData(this.frames[f].ink, 0, 0); }
+      this.composite();
+    }
+    this.renderDopeCells();
+  },
+  _inkSwap(s, otherStack) {
+    const f = s.frame;
+    otherStack.push({ vec:true, frame:f, strokes:this._inkVecs(f).slice(), base:this.inkBase[f] });
+    this.inkVec[f] = s.strokes.slice(); this.inkBase[f] = s.base;
+    this._inkRender(f);
+  },
+  _inkCommit(f, snap, strokes) {
+    if (this.inkBase[f] === undefined && !snap.strokes.length) this.inkBase[f] = this._inkBaseFrom(this.frames[f].ink);
+    this.undoStack.push({ vec:true, frame:f, strokes:snap.strokes, base:snap.base });
+    if (this.undoStack.length > 40) this.undoStack.shift();
+    this.redoStack = [];
+    while (this.inkVec.length <= f) { this.inkVec.push([]); this.inkBase.push(undefined); }
+    this.inkVec[f] = strokes;
+    this._inkRender(f);
+  },
+  _inkStart(e) {
+    const f = this.currentFrame, k = this._ink;
+    this.drawing = true; k.down = true; k.edited = false; k.owned = new Set(); k.nibAuto = null;
+    k.snap = { strokes:this._inkVecs(f).slice(), base:this.inkBase[f] };
+    const [x, y] = this.getPos(e);
+    if (k.mode === 'draw' && this.tool !== 'eraser') {
+      k.kind = 'draw';
+      const pen = e.pointerType === 'pen' && e.pressure > 0;
+      k.raw = [[x, y, pen ? e.pressure : null, e.timeStamp || performance.now()]];
+      if (pen && this.inkStyle.chisel && (e.tiltX || e.tiltY)) k.nibAuto = Math.atan2(e.tiltY, e.tiltX);
+      this._inkPreview(false);
+    } else {
+      k.kind = (k.mode === 'draw' || k.mode === 'erase') ? 'erase' : k.mode;
+      k.last = [x, y]; this._inkEditAt(x, y);
+    }
+    return true;
+  },
+  _inkMove(e) {
+    const k = this._ink;
+    const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    const list = co.length ? co : [e];
+    if (k.kind === 'draw') {
+      for (const ev of list) {
+        const [x, y] = this.getPos(ev);
+        const pen = ev.pointerType === 'pen' && ev.pressure > 0;
+        k.raw.push([x, y, pen ? ev.pressure : null, ev.timeStamp || performance.now()]);
+      }
+      this._inkPreview(false);
+    } else {
+      for (const ev of list) {
+        const [x, y] = this.getPos(ev), R = this._inkR(), dx = x - k.last[0], dy = y - k.last[1];
+        const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (R / 3)));
+        for (let i = 1; i <= n; i++) this._inkEditAt(k.last[0] + dx * i / n, k.last[1] + dy * i / n);
+        k.last = [x, y];
+      }
+    }
+  },
+  _inkEnd() {
+    const k = this._ink, f = this.currentFrame;
+    k.down = false; this.drawing = false;
+    if (k.kind === 'draw') {
+      if (!k.raw || !k.raw.length) return;
+      const st = InkStudio.buildStroke(k.raw, this._inkStyleNow(), true);
+      if (k.nibAuto != null && st.chisel) st.chisel = Object.assign({}, st.chisel, { angle:k.nibAuto });
+      this._inkCommit(f, k.snap, this._inkVecs(f).concat([st]));
+      k.raw = null;
+    } else if (k.edited) {
+      const cur = this._inkVecs(f).slice();
+      this._inkCommit(f, k.snap, cur);
+    }
+  },
+  _inkR() { return Math.max(8, this.brushSize * 5); },
+  _inkPreview(final) {
+    const k = this._ink, f = this.currentFrame, ctx = this.activeCtx(); if (!ctx) return;
+    const saved = this.frames[f].ink;
+    ctx.clearRect(0, 0, this.W, this.H);
+    if (saved) ctx.putImageData(saved, 0, 0);
+    const st = InkStudio.buildStroke(k.raw, this._inkStyleNow(), final);
+    if (k.nibAuto != null && st.chisel) st.chisel.angle = k.nibAuto;
+    InkStudio.drawStroke(ctx, st);
+    this.composite();
+  },
+  _inkEditAt(x, y) {
+    const k = this._ink, f = this.currentFrame, R = this._inkR();
+    let arr = this._inkVecs(f); if (!arr.length) return;
+    if (k.kind === 'erase') {
+      const keep = arr.filter(st => { const h = InkStudio.hit(st, x, y); return h.d > R * 0.45 + h.r; });
+      if (keep.length !== arr.length) { this.inkVec[f] = keep; k.edited = true; this._inkSoon(f); }
+      return;
+    }
+    const fac = k.kind === 'pump' ? 1.07 : 0.93;
+    let changed = false;
+    arr = arr.map(st => {
+      let near = false;
+      for (const q of st.pts) { if (Math.abs(q[0]-x) < R && Math.abs(q[1]-y) < R && Math.hypot(q[0]-x, q[1]-y) < R) { near = true; break; } }
+      if (!near) return st;
+      let c = st; if (!k.owned.has(st)) { c = InkStudio.cloneStroke(st); k.owned.add(c); }
+      for (const q of c.pts) {
+        const d = Math.hypot(q[0]-x, q[1]-y); if (d >= R) continue;
+        const t = 1 - d / R, fall = t * t * (3 - 2 * t);
+        q[3] = Math.max(0.25, Math.min(4, (q[3] == null ? 1 : q[3]) * (1 + (fac - 1) * fall)));
+      }
+      changed = true; return c;
+    });
+    if (changed) { this.inkVec[f] = arr; k.edited = true; this._inkSoon(f); }
+  },
+  _inkSoon(f) {
+    if (this._inkRaf) return;
+    this._inkRaf = requestAnimationFrame(() => { this._inkRaf = 0; this._inkRender(f); });
+  },
+  inkMatchPrev() {
+    const f = this.currentFrame; if (f < 1) { this.toast('No previous frame'); return; }
+    const cur = this._inkVecs(f), prev = this._inkVecs(f-1);
+    if (!cur.length || !prev.length) { this.toast('Both frames need ink strokes'); return; }
+    const k = Math.max(0.5, Math.min(2, InkStudio.meanRadius(prev) / InkStudio.meanRadius(cur)));
+    const snap = { strokes:cur.slice(), base:this.inkBase[f] };
+    const out = cur.map(st => { const c = InkStudio.cloneStroke(st); c.pts.forEach(q => { q[3] = (q[3]==null?1:q[3]) * k; }); return c; });
+    this._inkCommit(f, snap, out);
+    this.toast('Weight matched to previous frame (×' + k.toFixed(2) + ')');
+  },
+  inkFlatten() {
+    const f = this.currentFrame, cur = this._inkVecs(f);
+    if (!cur.length) { this.toast('No vector lines on this frame'); return; }
+    this.undoStack.push({ vec:true, frame:f, strokes:cur.slice(), base:this.inkBase[f] });
+    this.redoStack = [];
+    this.inkVec[f] = []; this.inkBase[f] = undefined;
+    this.toast('Lines flattened to pixels');
+  },
+  _inkSrcData(i) {
+    const img = this.rotoFrames[i] || this.bgImageStatic; if (!img) return null;
+    const oc = new OffscreenCanvas(this.W, this.H), c = oc.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, this.W, this.H); c.drawImage(img, 0, 0, this.W, this.H);
+    return { img, data:c.getImageData(0, 0, this.W, this.H) };
+  },
+  inkTraceFrame(i, ref) {
+    const l = this.layers.find(x => x.id === 'ink'); if (!l || l.locked) return false;
+    const src = this._inkSrcData(i); if (!src) return false;
+    const a = this.inkAuto;
+    if (ref == null && a.mode === 'footage') ref = InkStudio.referenceFor(src.data.data, this.W, this.H);
+    const strokes = InkStudio.autoInk(src.data.data, this.W, this.H, {
+      mode:a.mode, threshold:this.traceThreshold, weight:this.traceWeight, ref, contrast:a.contrast,
+      light:a.light*Math.PI/180, minLen:a.minLen, taper:a.taper, color:'#16181f' });
+    const keep = a.keep ? this._inkVecs(i).filter(s => !s.auto) : [];
+    while (this.inkVec.length <= i) { this.inkVec.push([]); this.inkBase.push(undefined); }
+    if (this.inkBase[i] === undefined && !this._inkVecs(i).length) this.inkBase[i] = this._inkBaseFrom(this.frames[i].ink);
+    this.inkVec[i] = keep.concat(strokes);
+    this._inkRender(i);
+    return true;
+  },
+  async inkTraceAll() {
+    const bar = document.getElementById('load-bar'), status = document.getElementById('trace-status'), st2 = document.getElementById('ink-status');
+    const say = t => { if (status) status.textContent = t; if (st2) st2.textContent = t; };
+    const n = this.frames.length, a = this.inkAuto, refs = new Array(n).fill(null), cache = new Map();
+    if (a.mode === 'footage') {
+      for (let i = 0; i < n; i++) {
+        const img = this.rotoFrames[i] || this.bgImageStatic; if (!img) continue;
+        if (!cache.has(img)) { const s = this._inkSrcData(i); cache.set(img, InkStudio.referenceFor(s.data.data, this.W, this.H)); }
+        refs[i] = cache.get(img);
+        if (i % 4 === 0) { say('Measuring contrast ' + (i+1) + ' / ' + n + '…'); bar.style.width = Math.round((i+1)/n*30) + '%'; await new Promise(r => setTimeout(r, 0)); }
+      }
+      // smooth the reference across neighbouring frames so weights don't flicker with exposure changes
+      const sm = refs.map((r, i) => { if (r == null) return null; const w = []; for (let j = Math.max(0, i-2); j <= Math.min(n-1, i+2); j++) if (refs[j] != null) w.push(refs[j]); w.sort((p, q) => p - q); return w[(w.length-1) >> 1]; });
+      for (let i = 0; i < n; i++) refs[i] = sm[i];
+    }
+    let done = 0;
+    for (let i = 0; i < n; i++) {
+      if (this.inkTraceFrame(i, refs[i])) done++;
+      bar.style.width = (30 + Math.round((i+1)/n*70)) + '%';
+      say('Inking ' + (i+1) + ' / ' + n + '…');
+      await new Promise(r => setTimeout(r, 0));
+    }
+    if (a.deboil && done > 1) { say('Evening out line weight…'); await new Promise(r => setTimeout(r, 0)); this.inkDeBoil(); }
+    this.undoStack = this.undoStack.filter(s => !s.vec);
+    bar.style.width = '0%';
+    say('✓ ' + done + ' frames inked');
+    this.toast('Auto-ink complete — ' + done + ' frames');
+    this.renderDopeCells();
+  },
+  inkDeBoil() {
+    const n = this.frames.length, arrs = []; for (let i = 0; i < n; i++) arrs.push(this._inkVecs(i));
+    const out = InkStudio.deBoil(arrs, 2);
+    for (let i = 0; i < n; i++) if (out[i] !== arrs[i] && arrs[i].length) { this.inkVec[i] = out[i]; this._inkRender(i); }
+  },
+  setInkPreset(name) {
+    const P = { contour:{b:6, th:0.6, ts:12, te:18, st:4}, detail:{b:3, th:0.4, ts:26, te:34, st:6}, hair:{b:2, th:0.85, ts:40, te:50, st:4} }[name];
+    if (!P) return;
+    this.brushSize = P.b; this.inkStyle.thinning = P.th; this.inkStyle.taperS = P.ts; this.inkStyle.taperE = P.te; this.stabilize = P.st;
+    const sv = document.getElementById('size-val'); if (sv) sv.textContent = this.brushSize;
+    const tv = document.getElementById('stab-val'); if (tv) tv.textContent = this.stabilize;
+    this._inkPanelSync();
+  },
+  _inkPanelSync() {
+    const $ = id => document.getElementById(id), s = this.inkStyle, a = this.inkAuto;
+    const set = (id, v, show) => { const e = $(id); if (!e) return; e.value = v; const o = $(id + '-v'); if (o) o.textContent = show == null ? v : show; };
+    set('ip-thin', Math.round(s.thinning*100)); set('ip-ts', s.taperS); set('ip-te', s.taperE); set('ip-stab', this.stabilize);
+    set('ip-feel', Math.round(s.curve*100)); set('ip-nib', s.nib, s.nib+'°');
+    $('ip-front').checked = s.front; $('ip-chisel').checked = s.chisel;
+    $('ip-amode').value = a.mode; set('ip-thr', this.traceThreshold); set('ip-wt', this.traceWeight);
+    set('ip-contrast', Math.round(a.contrast*100)); set('ip-minlen', a.minLen); set('ip-taper', Math.round(a.taper*100), Math.round(a.taper*100)+'%');
+    $('ip-light').value = String(a.light); $('ip-keep').checked = a.keep; $('ip-deboil').checked = a.deboil;
+    document.querySelectorAll('#ink-mode-chips .wp-chip').forEach(c => c.classList.toggle('active', c.dataset.imode === this._ink.mode));
+  },
+  bindInkPanel() {
+    const $ = id => document.getElementById(id), panel = $('ink-panel'); if (!panel) return;
+    const btn = $('ink-studio-btn');
+    const toggle = on => { panel.classList.toggle('open', on); btn.classList.toggle('active', on); if (on) this._inkPanelSync(); };
+    btn.addEventListener('click', () => { toggle(!panel.classList.contains('open')); if (panel.classList.contains('open') && this.dept !== 'ink') this.toast('Tip: switch to the Ink department to draw with these'); });
+    $('ink-close').addEventListener('click', () => toggle(false));
+    panel.querySelectorAll('#ink-mode-chips .wp-chip').forEach(c => c.addEventListener('click', () => {
+      this._ink.mode = c.dataset.imode; this._inkPanelSync();
+      if (this._ink.mode !== 'draw' && this.dept !== 'ink') this.setDept('ink');
+    }));
+    panel.querySelectorAll('#ink-preset-chips .wp-chip').forEach(c => c.addEventListener('click', () => this.setInkPreset(c.dataset.preset)));
+    const slider = (id, fn) => $(id).addEventListener('input', e => { fn(+e.target.value); this._inkPanelSync(); });
+    slider('ip-thin', v => this.inkStyle.thinning = v/100); slider('ip-ts', v => this.inkStyle.taperS = v); slider('ip-te', v => this.inkStyle.taperE = v);
+    slider('ip-stab', v => { this.stabilize = v; const t = $('stab-val'); if (t) t.textContent = v; });
+    slider('ip-feel', v => this.inkStyle.curve = v/100); slider('ip-nib', v => this.inkStyle.nib = v);
+    $('ip-front').addEventListener('change', e => this.inkStyle.front = e.target.checked);
+    $('ip-chisel').addEventListener('change', e => this.inkStyle.chisel = e.target.checked);
+    $('ink-match').addEventListener('click', () => this.inkMatchPrev());
+    $('ink-flat').addEventListener('click', () => this.inkFlatten());
+    $('ip-amode').addEventListener('change', e => this.inkAuto.mode = e.target.value);
+    slider('ip-thr', v => { this.traceThreshold = v; const t = $('trace-thresh-val'); if (t) t.textContent = v; });
+    slider('ip-wt', v => { this.traceWeight = v; const t = $('trace-weight-val'); if (t) t.textContent = v; });
+    slider('ip-contrast', v => this.inkAuto.contrast = v/100); slider('ip-minlen', v => this.inkAuto.minLen = v); slider('ip-taper', v => this.inkAuto.taper = v/100);
+    $('ip-light').addEventListener('change', e => this.inkAuto.light = +e.target.value);
+    $('ip-keep').addEventListener('change', e => this.inkAuto.keep = e.target.checked);
+    $('ip-deboil').addEventListener('change', e => this.inkAuto.deboil = e.target.checked);
+    $('ink-run-frame').addEventListener('click', () => this.traceCurrentFrame());
+    $('ink-run-all').addEventListener('click', () => this.inkTraceAll());
+    const ts = $('trace-style-sel'); if (ts) ts.addEventListener('change', e => { this.traceStyle = e.target.value; });
+    this._inkPanelSync();
   },
 
   // ─── WET MEDIA (watercolor / wet ink) ───
@@ -6902,6 +7724,7 @@ const app = {
 
   // Trace a single frame index
   traceFrame(frameIdx) {
+    if (this.traceStyle !== 'pencil') return this.inkTraceFrame(frameIdx);
     const img = this.rotoFrames[frameIdx] || this.bgImageStatic;
     if (!img) return false;
     const roughLayer = this.layers.find(l => l.id === 'rough');
@@ -6929,6 +7752,15 @@ const app = {
   },
 
   async traceCurrentFrame() {
+    if (this.traceStyle !== 'pencil') {
+      const f = this.currentFrame;
+      const snap = { vec:true, frame:f, strokes:(this.inkVec[f]||[]).slice(), base:this.inkBase[f] };
+      const ok = this.inkTraceFrame(f);
+      if (!ok) { this.toast('Needs a video frame or background image — and an unlocked Ink layer'); return; }
+      this.undoStack.push(snap); if (this.undoStack.length>40) this.undoStack.shift(); this.redoStack=[];
+      this.toast('Frame inked ✓ ('+(this.inkVec[f]||[]).filter(s=>s.auto).length+' strokes)');
+      return;
+    }
     const ok = this.traceFrame(this.currentFrame);
     if (!ok) { this.toast('No background on this frame to trace'); return; }
     this.loadFrame();
@@ -6937,6 +7769,7 @@ const app = {
   },
 
   async traceAllFrames() {
+    if (this.traceStyle !== 'pencil') return this.inkTraceAll();
     const bar = document.getElementById('load-bar');
     const status = document.getElementById('trace-status');
     let traced = 0;
@@ -7207,6 +8040,7 @@ const app = {
   // ─── EVENTS ───
   bindEvents() {
     this.bindWetPanel();
+    this.bindInkPanel();
     const dc=this.canvasDraw;
     dc.addEventListener('pointerdown',e=>this.startDraw(e),{passive:false});
     dc.addEventListener('pointermove',e=>this.doDraw(e),{passive:false});
@@ -7573,7 +8407,7 @@ const app = {
     document.addEventListener('touchmove', e => {
       // Allow scrolling in whitelisted containers
       const scrollable = ['timeline-scroll','right-panel','settings-sheet-body',
-        'expo-scroll','export-modal-inner','ib-body','timeline-header','toolbar','wet-panel'];
+        'expo-scroll','export-modal-inner','ib-body','timeline-header','toolbar','wet-panel','ink-panel'];
       let el = e.target;
       while (el && el !== document.body) {
         if (scrollable.includes(el.id)) return; // let it scroll
