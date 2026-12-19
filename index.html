@@ -1663,7 +1663,7 @@ body[data-dept="ink"] .tool-btn[data-tool="pencil"]{--ic:url("data:image/svg+xml
   .tool-btn,#btn-stopmot { min-height:46px; }
   #dept-switcher { margin:0 auto; }
   #header-right .hbtn { min-width:38px; padding:0 8px; }
-  #header-right .hbtn small, #btn-import-sheet { display:none; }
+  #header-right .hbtn small { display:none; }
   #right-panel { display:none; }
   #right-panel.open { display:flex; position:fixed; right:0; top:44px; bottom:0; width:270px; z-index:300; box-shadow:-8px 0 24px #0008; }
   #btn-panel-toggle { display:flex !important; }
@@ -8110,6 +8110,7 @@ const app = {
     // Undo/redo/clear
     document.getElementById('btn-undo').addEventListener('click',()=>this.undo());
     document.getElementById('btn-redo').addEventListener('click',()=>this.redo());
+    document.getElementById('sheet-open-import').addEventListener('click',()=>{ document.getElementById('settings-sheet').classList.remove('open'); const bd=document.getElementById('sheet-backdrop'); if(bd) bd.classList.remove('open'); document.getElementById('btn-import-sheet').click(); });
     document.getElementById('btn-hdr-undo').addEventListener('click',()=>this.undo());
     document.getElementById('btn-hdr-redo').addEventListener('click',()=>this.redo());
     document.getElementById('btn-hdr-export').addEventListener('click',()=>this.openExportModal());
@@ -8632,6 +8633,7 @@ window.addEventListener('DOMContentLoaded',()=>app.init());
     <button id="settings-sheet-close">✕</button>
   </div>
   <div id="settings-sheet-body">
+    <div style="padding:12px 16px 4px"><button class="export-btn" id="sheet-open-import" style="width:100%;min-height:52px;font-size:15px;font-weight:800;background:#FFB547;color:#2A2210;border-color:#FFB547;border-radius:14px">📂 Import video / image / audio…</button></div>
 
     <!-- CANVAS SETTINGS (mobile) -->
     <div class="rpanel-section" id="sheet-canvas-settings">
